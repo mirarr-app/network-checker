@@ -401,6 +401,42 @@ void main() {
       expect(dcFactor.detail, contains('M247 Europe SRL'));
     });
 
+    test('leaves the VPN check unverified when vpndetection omits is_vpn', () async {
+      final client = MockHttpClient((request) async {
+        if (request.url.host == 'ip.net.coffee') {
+          return http.Response('service unavailable', 503);
+        }
+        if (request.url.host == 'api.vpndetection.io') {
+          return http.Response(
+            jsonEncode({
+              'ip': '146.70.116.130',
+              'is_relay': false,
+              'is_tor': false,
+              'location': {'country': 'AT', 'country_name': 'Austria'},
+              'asn': {'asn': 9009, 'name': 'M247 Europe SRL'},
+              'hostname': '',
+            }),
+            200,
+          );
+        }
+        if (request.url.host == 'check.torproject.org') {
+          return http.Response('', 200);
+        }
+        return http.Response('not found', 404);
+      });
+
+      final result = await IpInfoService.checkIpPurity(
+        ip: '146.70.116.130',
+        client: client,
+      );
+
+      final proxyFactor = result.factors.firstWhere(
+        (f) => f.name == 'Known proxy / VPN',
+      );
+      expect(proxyFactor.passed, isNull);
+      expect(proxyFactor.detail, contains('VPN status unverified'));
+    });
+
     test('passes a residential address vpndetection does not flag', () async {
       final client = MockHttpClient((request) async {
         if (request.url.host == 'ip.net.coffee') {

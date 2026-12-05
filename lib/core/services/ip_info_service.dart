@@ -346,9 +346,10 @@ class IpInfoService {
         }
       } catch (_) {}
 
-      // 2. api.vpndetection.io fallback (keyless HTTPS: VPN and privacy relay
-      //    flags, ASN, its type and the hostname). Its is_tor covers every Tor
-      //    relay, not only exits, so the Tor exit list stays the Tor signal.
+      // 2. api.vpndetection.io fallback (keyless HTTPS: privacy relay flag, ASN
+      //    and the hostname; is_vpn comes with a free key, so a missing one is
+      //    left null, unverified). Its is_tor covers every Tor relay, not only
+      //    exits, so the Tor exit list stays the Tor signal.
       try {
         final response = await httpClient
             .get(Uri.parse('https://api.vpndetection.io/$ip'))
@@ -368,7 +369,7 @@ class IpInfoService {
             return {
               'ip': data['ip']?.toString() ?? ip,
               'is_datacenter': asn['type'] == 'hosting',
-              'is_vpn': data['is_vpn'] == true,
+              'is_vpn': data['is_vpn'] is bool ? data['is_vpn'] : null,
               'is_proxy': data['is_relay'] == true,
               'is_mobile': false,
               'company_name': org,
@@ -571,7 +572,8 @@ class IpInfoService {
     final bool? isProxyFlag;
     final String proxyDetail;
     if (intel != null) {
-      final vpn = intel['is_vpn'] == true;
+      final vpnFlag = intel['is_vpn'];
+      final vpn = vpnFlag == true;
       final proxy = intel['is_proxy'] == true || intel['proxy'] == true;
       if (vpn && proxy) {
         isProxyFlag = true;
@@ -582,6 +584,9 @@ class IpInfoService {
       } else if (proxy) {
         isProxyFlag = true;
         proxyDetail = 'Intelligence flags this IP as a proxy server';
+      } else if (vpnFlag == null) {
+        isProxyFlag = null;
+        proxyDetail = 'Not flagged as a proxy; VPN status unverified';
       } else {
         isProxyFlag = false;
         proxyDetail = 'Not flagged as a VPN or proxy';
