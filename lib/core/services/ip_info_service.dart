@@ -319,7 +319,7 @@ class IpInfoService {
 
   /// Fetches rich IP intelligence from keyless public APIs.
   /// Tries ip.net.coffee first, then falls back to api.vpndetection.io,
-  /// ipwho.is and freeipapi.com.
+  /// ipwho.is, freeipapi.com and api.ip2location.io.
   static Future<Map<String, dynamic>?> _fetchIpIntelligence(
     String ip, {
     http.Client? client,
@@ -445,6 +445,40 @@ class IpInfoService {
               'country': data['countryName'] ?? data['country'],
               'city': data['cityName'] ?? data['city'],
               'region': data['regionName'] ?? data['region'],
+            };
+          }
+        }
+      } catch (_) {}
+
+      // 5. api.ip2location.io fallback (keyless HTTPS, free tier: ASN, AS name,
+      //    country, city and a basic proxy flag; no ISP or hosting type)
+      try {
+        final response = await httpClient
+            .get(Uri.parse('https://api.ip2location.io/?ip=$ip'))
+            .timeout(const Duration(seconds: 5));
+        if (response.statusCode == 200) {
+          final data = jsonDecode(response.body);
+          if (data is Map<String, dynamic> &&
+              data['ip'] != null &&
+              data['country_code'] != null) {
+            final asnNum = data['asn']?.toString() ?? '';
+            final org = data['as']?.toString() ?? '';
+            return {
+              'ip': data['ip']?.toString() ?? ip,
+              'is_datacenter': false,
+              'is_vpn': false,
+              'is_proxy': data['is_proxy'] == true,
+              'is_mobile': false,
+              'company_name': org,
+              'company_type': 'isp',
+              'asOrganization': org,
+              'asn': asnNum.isNotEmpty
+                  ? (asnNum.startsWith('AS') ? asnNum : 'AS$asnNum')
+                  : '',
+              'isp': org,
+              'country': data['country_name'],
+              'city': data['city_name'],
+              'region': data['region_name'],
             };
           }
         }

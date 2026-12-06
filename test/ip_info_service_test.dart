@@ -446,6 +446,78 @@ void main() {
     });
   });
 
+  group('IpInfoService - IP2Location.io fallback', () {
+    MockHttpClient clientWith(Map<String, dynamic> ip2location) {
+      return MockHttpClient((request) async {
+        if (request.url.host == 'ip.net.coffee' ||
+            request.url.host == 'api.vpndetection.io' ||
+            request.url.host == 'ipwho.is' ||
+            request.url.host == 'freeipapi.com') {
+          return http.Response('service unavailable', 503);
+        }
+        if (request.url.host == 'api.ip2location.io') {
+          expect(request.url.queryParameters['ip'], isNotEmpty);
+          return http.Response(jsonEncode(ip2location), 200);
+        }
+        if (request.url.host == 'check.torproject.org') {
+          return http.Response('', 200);
+        }
+        return http.Response('not found', 404);
+      });
+    }
+
+    test('reads the proxy flag when the earlier sources are down', () async {
+      final client = clientWith({
+        'ip': '203.0.113.9',
+        'country_code': 'NL',
+        'country_name': 'Netherlands',
+        'region_name': 'Noord-Holland',
+        'city_name': 'Amsterdam',
+        'asn': '14061',
+        'as': 'DigitalOcean, LLC',
+        'is_proxy': true,
+      });
+
+      final result = await IpInfoService.checkIpPurity(
+        ip: '203.0.113.9',
+        client: client,
+      );
+
+      final proxyFactor = result.factors.firstWhere(
+        (f) => f.name == 'Known proxy / VPN',
+      );
+      expect(proxyFactor.passed, isFalse);
+      expect(proxyFactor.detail, contains('proxy server'));
+    });
+
+    test('passes an address that is not flagged as a proxy', () async {
+      final client = clientWith({
+        'ip': '203.0.113.7',
+        'country_code': 'DE',
+        'country_name': 'Germany',
+        'region_name': 'Berlin',
+        'city_name': 'Berlin',
+        'asn': '3320',
+        'as': 'Deutsche Telekom AG',
+        'is_proxy': false,
+      });
+
+      final result = await IpInfoService.checkIpPurity(
+        ip: '203.0.113.7',
+        client: client,
+      );
+
+      final proxyFactor = result.factors.firstWhere(
+        (f) => f.name == 'Known proxy / VPN',
+      );
+      expect(proxyFactor.passed, isTrue);
+      final dcFactor = result.factors.firstWhere(
+        (f) => f.name == 'Datacenter / hosting ASN',
+      );
+      expect(dcFactor.passed, isTrue);
+    });
+  });
+
   group('IpInfoService - checkIpLeak dual-stack & offline robustness', () {
     test('does not report leak for dual-stack IPv4 + IPv6 responses', () async {
       final client = MockHttpClient((request) async {
