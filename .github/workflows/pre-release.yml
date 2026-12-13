@@ -77,6 +77,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v3
+      - name: Ensure unzip is available
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            choco install unzip -y --no-progress
+            echo 'C:\ProgramData\chocolatey\bin' >> "$GITHUB_PATH"
+          fi
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.0'
