@@ -107,6 +107,17 @@ valid-domain.co.uk
       expect(controller.setSniGatewayFromText(''), isFalse);
     });
 
+    test('upload size presets are 1 MB, 5 MB, and 15 MB with 5 MB default', () {
+      const cfg = MasqueSniConfig();
+      expect(MasqueSniConfig.uploadSizePresetsKb, [1024, 5120, 15360]);
+      expect(cfg.uploadSizeKb, 5120);
+      expect(cfg.formattedUploadSize, '5 MB');
+      expect(MasqueSniConfig.formatSizeKb(1024), '1 MB');
+      expect(MasqueSniConfig.formatSizeKb(5120), '5 MB');
+      expect(MasqueSniConfig.formatSizeKb(15360), '15 MB');
+      expect(MasqueSniConfig.formatSizeKb(512), '512 KB');
+    });
+
     test('autoSelectGateway defaults to true and can be toggled cleanly', () {
       final controller = MasqueScoutController();
       addTearDown(controller.dispose);
@@ -183,8 +194,25 @@ valid-domain.co.uk
       expect(err, isNull,
           reason: err is FlutterError ? err.toStringDeep() : err?.toString());
       expect(find.text('SNI Scanner Settings'), findsOneWidget);
-      expect(find.text('Save'), findsOneWidget);
-      expect(find.text('Cancel'), findsOneWidget);
+      expect(find.text('1 MB'), findsOneWidget);
+      expect(find.text('5 MB'), findsOneWidget);
+      expect(find.text('15 MB'), findsOneWidget);
+      final chip5Mb = tester.widget<ChoiceChip>(
+        find.ancestor(
+          of: find.text('5 MB'),
+          matching: find.byType(ChoiceChip),
+        ),
+      );
+      expect(chip5Mb.selected, isTrue);
+
+      await tester.ensureVisible(find.text('15 MB'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('15 MB'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(controller.sniConfig.uploadSizeKb, 15360);
+      expect(find.textContaining('Upload 15 MB'), findsOneWidget);
     });
   });
 }

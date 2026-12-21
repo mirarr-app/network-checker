@@ -21,7 +21,21 @@ class MasqueSniConfig {
   /// Kept low by default (3) so concurrent uploads don't compete for uplink bandwidth.
   final int maxWorkers;
 
-  /// Total upload payload size per SNI in KiB (e.g. 256, 512, 1024).
+  /// Upload payload size presets in KiB (1 MB, 5 MB, 15 MB).
+  static const List<int> uploadSizePresetsKb = [1024, 5120, 15360];
+
+  /// Formats a size in KiB cleanly (e.g. `512 KB`, `1 MB`, `5 MB`, `15 MB`).
+  static String formatSizeKb(int kb) {
+    if (kb >= 1024) {
+      final mb = kb / 1024;
+      return mb == mb.roundToDouble()
+          ? '${mb.round()} MB'
+          : '${mb.toStringAsFixed(1)} MB';
+    }
+    return '$kb KB';
+  }
+
+  /// Total upload payload size per SNI in KiB (e.g. 1024, 5120, 15360).
   final int uploadSizeKb;
 
   /// Minimum upload speed in KB/s required to mark an SNI as working.
@@ -41,11 +55,13 @@ class MasqueSniConfig {
     this.gatewayPort = 443,
     this.timeout = const Duration(seconds: 6),
     this.maxWorkers = 3,
-    this.uploadSizeKb = 512,
+    this.uploadSizeKb = 5120,
     this.minUploadKbps = 50.0,
     this.requireCloudflareTrace = true,
     this.autoSelectGateway = true,
   });
+
+  String get formattedUploadSize => formatSizeKb(uploadSizeKb);
 
   String get gatewayEndpoint {
     final isV6 = gatewayHost.contains(':');

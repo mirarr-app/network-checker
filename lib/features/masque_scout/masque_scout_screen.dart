@@ -426,7 +426,7 @@ class _MasqueScoutScreenState extends State<MasqueScoutScreen> {
                     overflow: TextOverflow.ellipsis,
                   ),
                   Text(
-                    'Upload ${sniCfg.uploadSizeKb} KB • Min ${sniCfg.minUploadKbps.toStringAsFixed(0)} KB/s • ${sniCfg.maxWorkers} workers',
+                    'Upload ${sniCfg.formattedUploadSize} • Min ${sniCfg.minUploadKbps.toStringAsFixed(0)} KB/s • ${sniCfg.maxWorkers} workers',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -1640,8 +1640,8 @@ class _MasqueScoutScreenState extends State<MasqueScoutScreen> {
                     const SizedBox(height: 6),
                     Wrap(
                       spacing: 8,
-                      children: [256, 512, 1024].map((kb) {
-                        final label = kb >= 1024 ? '1 MB' : '$kb KB';
+                      children: MasqueSniConfig.uploadSizePresetsKb.map((kb) {
+                        final label = MasqueSniConfig.formatSizeKb(kb);
                         return ChoiceChip(
                           label: Text(label),
                           selected: uploadSizeKb == kb,

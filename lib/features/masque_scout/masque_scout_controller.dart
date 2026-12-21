@@ -600,7 +600,7 @@ class MasqueScoutController extends ChangeNotifier {
     buffer.writeln('# Masque Scout — Aether SNI Scan Results');
     buffer.writeln('# Gateway: ${_sniConfig.gatewayEndpoint}');
     buffer.writeln(
-        '# Upload Size: ${_sniConfig.uploadSizeKb} KB | Min Upload: ${_sniConfig.minUploadKbps.toStringAsFixed(0)} KB/s');
+        '# Upload Size: ${_sniConfig.formattedUploadSize} | Min Upload: ${_sniConfig.minUploadKbps.toStringAsFixed(0)} KB/s');
     buffer.writeln('# Total scanned: $_sniScannedCount');
     buffer.writeln(
         '# Working SNIs: ${_workingSnis.length} (Throttled: $_sniThrottledCount)');
