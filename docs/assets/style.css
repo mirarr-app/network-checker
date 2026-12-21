@@ -185,16 +185,6 @@ pre code {
   padding: 3px;
 }
 
-.version-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  padding: 2px 8px;
-  border-radius: 999px;
-  direction: ltr;
-}
 
 .topbar-right {
   display: flex;
@@ -740,5 +730,4 @@ html[dir="rtl"] .mini-toc-title { letter-spacing: 0; }
   .sidebar.open {
     transform: translateX(0);
   }
-  .version-pill { display: none; }
 }
