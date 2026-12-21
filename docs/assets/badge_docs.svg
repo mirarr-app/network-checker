@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80" role="img" aria-label="Read the Docs">
+  <rect x="2" y="2" width="236" height="76" rx="12" fill="#000000" stroke="#a6a6a6" stroke-width="3"/>
+  <!-- Open book icon -->
+  <g transform="translate(22, 19)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 5 C2 3 4 2 6 2 L16 2 C19.5 2 22 4.5 22 8 L22 39 C22 36.5 19.5 34.5 16.5 34.5 L2 34.5 Z"/>
+    <path d="M42 5 C42 3 40 2 38 2 L28 2 C24.5 2 22 4.5 22 8 L22 39 C22 36.5 24.5 34.5 27.5 34.5 L42 34.5 Z"/>
+    <line x1="8" y1="12" x2="16" y2="12" stroke-width="2.4"/>
+    <line x1="8" y1="19" x2="16" y2="19" stroke-width="2.4"/>
+    <line x1="28" y1="12" x2="36" y2="12" stroke-width="2.4"/>
+    <line x1="28" y1="19" x2="36" y2="19" stroke-width="2.4"/>
+  </g>
+  <text x="78" y="30" fill="#e5e7eb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">READ THE</text>
+  <text x="78" y="59" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="700">Docs</text>
+</svg>

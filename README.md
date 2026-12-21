@@ -17,14 +17,18 @@
 
 ---
 
-## 📥 Download / دانلود
+## 📥 Download & Docs / دانلود و مستندات
 
-Available for Android, Windows, and Linux.  
-برای اندروید، ویندوز و لینوکس در دسترس است.
+Available for Android, Windows, and Linux. Read the full documentation (English & فارسی) for every feature and setting.  
+برای اندروید، ویندوز و لینوکس در دسترس است. برای راهنمای کامل تمام امکانات و تنظیمات، مستندات (انگلیسی و فارسی) را ببینید.
 
 <p align="left">
   <a href="https://github.com/mirarr-app/network-checker/releases">
-    <img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" width="180">
+    <img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" height="60" alt="Get it on GitHub">
+  </a>
+  &nbsp;
+  <a href="https://mirarr-app.github.io/network-checker/">
+    <img src="docs/assets/badge_docs.svg" height="60" alt="Read the Docs">
   </a>
 </p>
 
@@ -44,13 +48,3 @@ Available for Android, Windows, and Linux.
 | ![Akamai IP Scan](https://github.com/user-attachments/assets/3684149e-585d-4aca-ba52-608376f8b5d6) | ![SNI Spoof Check](https://github.com/user-attachments/assets/5307d6c7-5e69-4310-a29e-585e411909d0) |
 | **Netlify Config** | **Diagnostics** |
 | ![Netlify Config](https://github.com/user-attachments/assets/1eb37c67-ade1-420a-8b53-4d702ac95280) | ![Diagnostics](https://github.com/user-attachments/assets/8488cd39-c41b-4646-aa48-41a25f5caa2b) |
-
-
----
-
-## 📚 Documentation / مستندات
-
-Read the full documentation (English & فارسی) covering every feature, setting, and workflow here:  
-برای مطالعه راهنمای کامل تمام امکانات، تنظیمات و نحوه استفاده (انگلیسی و فارسی) به صفحه زیر مراجعه کنید:
-
-**[https://mirarr-app.github.io/network-checker/](https://mirarr-app.github.io/network-checker/)**
