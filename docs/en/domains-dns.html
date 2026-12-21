@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domains, DNS & Hunter — Network Checker Docs</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../fa/domains-dns.html" hreflang="fa">🌐 فارسی</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="Search docs..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">Overview</div>
+<a class="nav-link" href="index.html"><span>Getting Started</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Diagnostics</div>
+<a class="nav-link" href="diagnostics.html"><span>Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Discovery & Scanning</div>
+<a class="nav-link active" href="domains-dns.html"><span>Domains, DNS & Hunter</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="domains-dns.html#domains"><span>Domains</span></a>
+<a class="nav-link" href="domains-dns.html#dns"><span>DNS</span></a>
+<a class="nav-link" href="domains-dns.html#hunter"><span>Hunter</span></a>
+</div>
+<a class="nav-link" href="edge-vs-cdn.html"><span>Edge & CDN Scan</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>Patt Tools</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Config & Utilities</div>
+<a class="nav-link" href="config-tools.html"><span>Config Generators</span></a>
+<a class="nav-link" href="sms-about.html"><span>SMS & About</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">Discovery &amp; Scanning</span>
+<h1>Domains, DNS &amp; Hunter</h1>
+<p class="lead">Three focused tools for checking which websites are reachable, which DNS providers respond fastest, and which Iranian datacenter DNS servers return clean answers.</p>
+
+<nav class="mini-toc" aria-label="On this page">
+  <div class="mini-toc-title">On this page</div>
+  <ul>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#dns">DNS (Latency Test)</a></li>
+    <li><a href="#hunter">Hunter (DNS Hunter)</a></li>
+  </ul>
+</nav>
+
+<h2 id="domains">Domains</h2>
+<p>
+  <strong>Domains</strong> checks a list of the most visited websites to see which ones are reachable on your current network.
+  Unlike a quick one-off check, it stores lists in a local database so you can manage your own testing sets.
+</p>
+<h3>Controls &amp; Options</h3>
+<ul>
+  <li><strong>Presets:</strong> Switch between the built-in default domain list and custom presets you create, rename, or delete.</li>
+  <li><strong>Edit Mode:</strong> Add custom domains to the active preset or remove domains you do not care about.</li>
+  <li><strong>Progress &amp; Status:</strong> Tracks checked, reachable (success), and unreachable (failure) counts in real time.</li>
+</ul>
+
+<h2 id="dns">DNS (DNS Latency Test)</h2>
+<p>
+  <strong>DNS</strong> measures latency and availability across well-known DNS providers (inspired by DNS-XS).
+</p>
+<h3>Controls &amp; Options</h3>
+<ul>
+  <li><strong>Custom DNS Servers:</strong> Paste one or more IPv4 DNS addresses (one per line) to benchmark your own resolvers alongside the built-in providers. You can remove custom entries anytime.</li>
+  <li><strong>Sort Mode:</strong> Sort results by <strong>Name</strong>, <strong>Latency</strong> (fastest first), or <strong>Status</strong> (working servers sorted by latency first).</li>
+</ul>
+
+<h2 id="hunter">Hunter (DNS Hunter)</h2>
+<p>
+  <strong>Hunter</strong> scans embedded Iranian ISP and datacenter CIDR ranges to find <strong>clean (unpoisoned) DNS resolvers</strong>—servers that return legitimate IP ranges for filtered/target domains—and then checks whether those clean resolvers also support secure DNS.
+</p>
+<h3>Controls &amp; Options</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Target</strong></td>
+        <td>X / Twitter (<code>x.com</code>)</td>
+        <td>Choose what domain to verify against: <strong>X / Twitter</strong> (verifies Cloudflare IP patterns), <strong>YouTube</strong> (verifies Google IP patterns), or <strong>Custom</strong> (any domain you type; accepts any valid resolved IP).</td>
+      </tr>
+      <tr>
+        <td><strong>CIDR Ranges</strong></td>
+        <td>None selected</td>
+        <td>Select specific Iranian ISP/datacenter ranges from the embedded list (or use Select All / Clear). Very large ranges are capped at 256 hosts per range to keep scans practical.</td>
+      </tr>
+      <tr>
+        <td><strong>Sort Mode</strong></td>
+        <td>Latency</td>
+        <td>Sort discovered clean resolvers by <strong>Latency</strong> or <strong>IP</strong> address.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="callout info">
+  <div class="callout-title">Two-stage scan</div>
+  <p>First Hunter probes the selected ranges for unpoisoned DNS answers. Afterward, it automatically tests the clean resolvers to flag which ones also support <strong>secure DNS</strong>.</p>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="diagnostics.html"><span class="page-nav-label">← Previous</span><span class="page-nav-title">Diagnostics</span></a><a class="page-nav-link page-nav-next" href="edge-vs-cdn.html"><span class="page-nav-label">Next →</span><span class="page-nav-title">Edge & CDN Scan</span></a></nav>
+        <footer class="doc-footer">
+          <span>Network Checker Documentation — v1.7.4</span>
+          <span><a href="../index.html">Language Select</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub Repository</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

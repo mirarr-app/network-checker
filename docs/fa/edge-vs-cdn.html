@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقایسه Edge Scan و CDN Scan — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/edge-vs-cdn.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<a class="nav-link active" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="edge-vs-cdn.html#comparison"><span>مقایسه Edge و CDN</span></a>
+<a class="nav-link" href="edge-vs-cdn.html#edge"><span>اسکنر Edge IP</span></a>
+<a class="nav-link" href="edge-vs-cdn.html#cdn"><span>اسکنر CDN Config</span></a>
+</div>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>ابزارهای Patt</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<a class="nav-link" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">کشف و اسکن · مقایسه مهم</span>
+<h1>اسکنر Edge IP و اسکنر CDN Config</h1>
+<p class="lead">هر دو ابزار برای پیدا کردن آی‌پی تمیز CDN ساخته شده‌اند، اما روش کارشان کاملاً متفاوت است. شناخت تفاوت این دو باعث می‌شود هم در وقت صرفه‌جویی کنید و هم نتیجه دقیق‌تری بگیرید.</p>
+
+<nav class="mini-toc" aria-label="در این صفحه">
+  <div class="mini-toc-title">در این صفحه</div>
+  <ul>
+    <li><a href="#comparison">تفاوت Edge Scan و CDN Scan</a></li>
+    <li><a href="#edge">اسکنر Edge IP</a></li>
+    <li><a href="#cdn">اسکنر CDN Config (با Xray)</a></li>
+  </ul>
+</nav>
+
+<h2 id="comparison">تفاوت Edge Scan و CDN Scan چیست؟</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>ویژگی</th>
+        <th>Edge Scan (<code>Edge</code>)</th>
+        <th>CDN Scan (<code>CDN Scan</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>روش تست</strong></td>
+        <td>یک اتصال مستقیم TCP + TLS/HTTPS را <strong>شبیه‌سازی می‌کند</strong> (و در صورت فعال بودن، تست دانلود هم می‌گیرد) تا ببیند آی‌پی پاسخ می‌دهد یا نه.</td>
+        <td>با استفاده از <strong>هسته واقعی Xray</strong> به کانفیگ JSON خودتان وصل می‌شود و از طریق هر آی‌پی تست واقعی انجام می‌دهد.</td>
+      </tr>
+      <tr>
+        <td><strong>سرعت</strong></td>
+        <td><strong>سریع‌تر</strong> — در تنظیمات آن می‌توانید تعداد آی‌پی‌هایی که هم‌زمان اسکن می‌شوند (Concurrent Workers) را افزایش دهید.</td>
+        <td><strong>کندتر</strong> — چون اتصال واقعی برقرار می‌کند؛ با این حال از تست <em>real delay</em> داخل کلاینت‌های Xray سریع‌تر است.</td>
+      </tr>
+      <tr>
+        <td><strong>دقت</strong></td>
+        <td>برای فیلتر سریع آی‌پی‌های سالم و حذف آی‌پی‌های از کار افتاده عالی است، ولی تضمین نمی‌کند کانفیگ خاص شما (مثل path، WS/xHTTP یا fragment) حتماً کار کند.</td>
+        <td><strong>دقیق‌تر</strong> — شبیه تست <em>real delay</em> داخل کلاینت‌های Xray است؛ پس اگر آی‌پی قبول شود، روی کانفیگ واقعی شما هم کار می‌کند.</td>
+      </tr>
+      <tr>
+        <td><strong>بهترین کاربرد</strong></td>
+        <td>پیدا کردن سریع آی‌پی‌های پاسخگو از بین رنج‌های بزرگ کلودفلر، ورسل یا فستلی.</td>
+        <td>آزمایش دقیق آی‌پی‌ها روی یک کانفیگ واقعی Xray/v2rayNG پیش از استفاده نهایی.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">جمع‌بندی کاربردی</div>
+  <p>اگر دنبال <strong>سرعت</strong> هستید و می‌خواهید رنج بزرگی را سریع غربال کنید، از <strong>Edge</strong> استفاده کنید. اگر می‌خواهید نتیجه‌ای دقیق و شبیه <em>real delay</em> کلاینت‌های Xray (ولی سریع‌تر از آن‌ها) داشته باشید، از <strong>CDN Scan</strong> استفاده کنید.</p>
+</div>
+
+<h2 id="edge">اسکنر Edge IP</h2>
+<p>
+  <strong>Edge</strong> آی‌پی‌ها یا رنج‌های CIDR را با یک دامنه/SNI قابل تنظیم روی HTTPS/TLS تست می‌کند.
+  دکمه‌های آماده برای <code>chatgpt.com</code> (پیش‌فرض)، <code>vercel.com</code> و <code>fastly.com</code> دارد و برای هر دامنه‌ای که پشت کلودفلر باشد (حتی رنج‌های ایرانیِ پشت کلودفلر) قابل استفاده است.
+</p>
+<p>نتایج را می‌توانید به‌صورت <strong>فقط IP</strong> یا <strong>همراه با تأخیر و سرعت</strong> کپی کنید و بر اساس کیفیت (All / Excellent / Good / Average) فیلتر نمایید.</p>
+
+<h3>تنظیمات Edge Scan</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Test Domain (SNI)</strong></td>
+        <td><code>chatgpt.com</code></td>
+        <td>دامنه‌ای که به‌عنوان TLS SNI و هدر <code>Host</code> ارسال می‌شود. هر دامنه پشت کلودفلر قابل استفاده است؛ برای ورسل از <code>vercel.com</code> استفاده کنید.</td>
+      </tr>
+      <tr>
+        <td><strong>Test Path</strong></td>
+        <td><code>/</code></td>
+        <td>مسیر HTTP که پس از هندشیک TLS درخواست داده می‌شود.</td>
+      </tr>
+      <tr>
+        <td><strong>Port</strong></td>
+        <td><code>443</code></td>
+        <td>پورت TCP هدف برای اتصال به هر آی‌پی.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout (s)</strong></td>
+        <td><code>3</code></td>
+        <td>حداکثر زمان انتظار (بر حسب ثانیه) برای پاسخ هر آی‌پی.</td>
+      </tr>
+      <tr>
+        <td><strong>Concurrent Workers</strong></td>
+        <td><code>20</code> <span class="badge">راهنما: 100</span></td>
+        <td>تعداد آی‌پی‌هایی که هم‌زمان اسکن می‌شوند. می‌توانید آن را بالا ببرید تا اسکن سریع‌تر شود؛ البته مقدار خیلی زیاد روی شبکه‌های ضعیف یا محدودیت سیستم‌عامل می‌تواند باعث خطا شود.</td>
+      </tr>
+      <tr>
+        <td><strong>Test Download</strong></td>
+        <td><code>روشن</code></td>
+        <td>اگر روشن باشد، بعد از اتصال یک فایل کوچک (۱۰۰ کیلوبایت) دانلود می‌کند تا سرعت دانلود هم اندازه‌گیری شود. اگر فقط تأخیر (پینگ) را می‌خواهید و سرعت اسکن برایتان مهم‌تر است، خاموشش کنید.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout warn" id="linux-ulimit">
+  <div class="callout-title">نکته مهم برای کاربران لینوکس</div>
+  <p>اگر در لینوکس قصد اسکن تعداد خیلی زیادی IP را دارید، پیش از اجرای برنامه این دستور را بزنید (پس از ری‌استارت سیستم به حالت اول برمی‌گردد):</p>
+  <pre><code>ulimit -S -c unlimited -d unlimited -f unlimited -i unlimited -l unlimited -m unlimited -n 65535 -q unlimited -s unlimited -t unlimited -u 65535 -v unlimited -x unlimited</code></pre>
+</div>
+
+<h2 id="cdn">اسکنر CDN Config (با Xray) <span class="badges"><span class="badge desktop">لینوکس</span><span class="badge desktop">ویندوز</span><span class="badge android">اندروید</span></span></h2>
+<p>
+  <strong>CDN Scan</strong> یک ویزارد ۴ مرحله‌ای مبتنی بر <strong>هسته واقعی Xray</strong> است (الهام‌گرفته از اسکنر مرتضی باشسیز):
+  <strong>۱. نصب هسته Xray</strong> ← <strong>۲. ورود کانفیگ JSON</strong> ← <strong>۳. ورود آی‌پی‌ها</strong> ← <strong>۴. شروع اسکن</strong>.
+</p>
+<ul>
+  <li>در <strong>اندروید</strong>، فایل باینری Xray و فایل‌های geo همراه برنامه هستند و خودکار استخراج می‌شوند.</li>
+  <li>در <strong>لینوکس و ویندوز</strong>، هسته Xray دانلود می‌شود و از تنظیمات می‌توانید نسخه آن را عوض کنید.</li>
+  <li><strong>Presetهای آماده:</strong> شامل Cloudflare (اولین IP قابل استفاده از هر <code>/24</code> تا میلیون‌ها تست بی‌دلیل ساخته نشود)، Fastly، Amazon CloudFront، Gcore، CDNvideo، Alibaba Cloud، Tencent Cloud، CDN77، Edgio، Bunny.net، KeyCDN، CacheFly، Azure Front Door، Google Cloud CDN، Imperva، Leaseweb و Baidu AI Cloud.</li>
+</ul>
+
+<h3>روش آماده کردن کانفیگ JSON (از v2rayNG)</h3>
+<ol>
+  <li>کانفیگ پیش‌فرض خود با فرمت <code>vless://</code> را داخل برنامه <strong>v2rayNG</strong> پیست کنید.</li>
+  <li>از بخش <strong>Routing settings</strong> تمام گزینه‌ها را <strong>خاموش</strong> کنید.</li>
+  <li>از تنظیمات v2rayNG بخش <strong>Mux</strong> را <strong>خاموش</strong> کنید.</li>
+  <li>اگر می‌خواهید اسکن <strong>با فرگمنت</strong> انجام شود آن را روشن کرده و مقادیرتان را بگذارید؛ در غیر این صورت خاموشش کنید.</li>
+  <li>کنار کانفیگ روی دکمه <strong>Share</strong> بزنید و گزینه <strong>Export full configuration to clipboard</strong> را انتخاب کنید.</li>
+  <li>متن JSON کپی‌شده را در مرحله دوم <strong>CDN Scan</strong> پیست کنید.</li>
+</ol>
+
+<h3>تنظیمات CDN Scan</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Parallel Tests</strong></td>
+        <td><code>2 × تعداد هسته CPU</code></td>
+        <td>تعداد تست هم‌زمان با Xray. بالا بردن این عدد سرعت اسکن را افزایش می‌دهد، اما اگر از <code>8 × تعداد هسته CPU</code> بیشتر شود برنامه هشدار می‌دهد چون ممکن است سیستم را سنگین کند.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout (seconds)</strong></td>
+        <td><code>10</code></td>
+        <td>حداکثر زمانی (بر حسب ثانیه) که برنامه برای نتیجه هر آی‌پی از طریق Xray صبر می‌کند.</td>
+      </tr>
+      <tr>
+        <td><strong>Test URL</strong></td>
+        <td><code>https://www.google.com/generate_204</code></td>
+        <td>آدرسی که از طریق پراکسی Xray باز می‌شود تا سالم بودن واقعی اتصال و تأخیر آن اندازه‌گیری شود.</td>
+      </tr>
+      <tr>
+        <td><strong>Base Port</strong></td>
+        <td><code>10808</code></td>
+        <td>پورت محلی شروعی که برای نمونه‌های موقت Xray در طول اسکن استفاده می‌شود. اگر برنامه دیگری از این بازه پورت استفاده می‌کند آن را عوض کنید.</td>
+      </tr>
+      <tr>
+        <td><strong>نسخه Xray</strong> <span class="badge desktop">دسکتاپ</span></td>
+        <td>نسخه نصب‌شده</td>
+        <td>نسخه فعال Xray را نشان می‌دهد (در اندروید <code>Xray (Bundled)</code> نمایش داده می‌شود). در دسکتاپ با زدن <strong>Change</strong> می‌توانید نسخه دیگری دانلود کنید.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="domains-dns.html"><span class="page-nav-label">قبلی →</span><span class="page-nav-title">دامنه‌ها، DNS و Hunter</span></a><a class="page-nav-link page-nav-next" href="masque-scout.html"><span class="page-nav-label">← بعدی</span><span class="page-nav-title">Masque Scout</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اسکنر Akamai — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/akamai.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link active" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>ابزارهای Patt</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<a class="nav-link" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">کشف و اسکن</span>
+<h1>اسکنر Akamai</h1>
+<p class="lead">یک اسکنر سریع و هم‌زمان پورت TCP برای رنج‌های آی‌پی Akamai یا لیست‌های دلخواه CIDR و IP.</p>
+
+<div class="callout info">
+  <div class="callout-title">پیشینه و کاربرد</div>
+  <p>
+    بخش <strong>Akamai</strong> در زمان جنگ برای کار با کلاینت سایفون <strong>شیر و خورشید (Shir o Khorshid)</strong> ساخته شد و همچنان دقیقاً به همان شکل کار می‌کند.
+  </p>
+</div>
+
+<h2>روش کار</h2>
+<ul>
+  <li>یک تست <strong>خالص اتصال TCP</strong> انجام می‌دهد (به پورت هدف وصل می‌شود، تأخیر را ثبت می‌کند و بلافاصله سوکت را می‌بندد — بدون TLS و بدون HTTP).</li>
+  <li>هم از <strong>رنج‌های CIDR</strong> (مثل <code>2.16.0.0/13</code>) و هم از <strong>آی‌پی‌های تکی</strong> پشتیبانی می‌کند.</li>
+  <li>خروجی پورت‌های باز را می‌توانید به‌صورت <strong>فقط IP</strong> یا <strong>همراه با تأخیر</strong> کپی کنید.</li>
+</ul>
+
+<h2>تنظیمات Akamai Scan</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Port</strong></td>
+        <td><code>443</code></td>
+        <td>پورت TCP که روی هر آی‌پی بررسی می‌شود.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout (s)</strong></td>
+        <td><code>2</code></td>
+        <td>حداکثر زمان انتظار (بر حسب ثانیه) برای تکمیل هندشیک TCP پیش از بسته/ناموفق فرض کردن پورت.</td>
+      </tr>
+      <tr>
+        <td><strong>Concurrent Workers</strong></td>
+        <td><code>100</code></td>
+        <td>تعداد اتصال‌های هم‌زمان TCP. مقدار بالاتر رنج‌های بزرگ را سریع‌تر اسکن می‌کند، اما روی شبکه‌های ضعیف یا محدودیت سوکت سیستم‌عامل ممکن است خطا ایجاد کند.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="masque-scout.html"><span class="page-nav-label">قبلی →</span><span class="page-nav-title">Masque Scout</span></a><a class="page-nav-link page-nav-next" href="patt.html"><span class="page-nav-label">← بعدی</span><span class="page-nav-title">ابزارهای Patt</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

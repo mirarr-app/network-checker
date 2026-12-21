@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Config Generators — Network Checker Docs</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../fa/config-tools.html" hreflang="fa">🌐 فارسی</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="Search docs..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">Overview</div>
+<a class="nav-link" href="index.html"><span>Getting Started</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Diagnostics</div>
+<a class="nav-link" href="diagnostics.html"><span>Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Discovery & Scanning</div>
+<a class="nav-link" href="domains-dns.html"><span>Domains, DNS & Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>Edge & CDN Scan</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>Patt Tools</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Config & Utilities</div>
+<a class="nav-link active" href="config-tools.html"><span>Config Generators</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="config-tools.html#vless"><span>VLESS</span></a>
+<a class="nav-link" href="config-tools.html#chain"><span>Chain</span></a>
+<a class="nav-link" href="config-tools.html#load-balancer"><span>Load Balancer</span></a>
+<a class="nav-link" href="config-tools.html#netlify"><span>Netlify</span></a>
+</div>
+<a class="nav-link" href="sms-about.html"><span>SMS & About</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">Config &amp; Utilities</span>
+<h1>Config Generators</h1>
+<p class="lead">Four tools for bulk-editing share links, combining multiple proxies into chains or load balancers, and generating Netlify configurations.</p>
+
+<nav class="mini-toc" aria-label="On this page">
+  <div class="mini-toc-title">On this page</div>
+  <ul>
+    <li><a href="#vless">VLESS (Config Modifier)</a></li>
+    <li><a href="#chain">Chain (Multi-Hop)</a></li>
+    <li><a href="#load-balancer">Load Balancer</a></li>
+    <li><a href="#netlify">Netlify</a></li>
+  </ul>
+</nav>
+
+<h2 id="vless">VLESS (VLESS Config Modifier)</h2>
+<p>
+  <strong>VLESS</strong> takes one or more <code>vless://</code> share links and replaces their server address with every IP you supply—great for turning a single config plus a list of clean IPs into ready-to-import links.
+</p>
+<ul>
+  <li>Accepts <strong>individual IPs/hosts</strong>, <strong>IP ranges</strong> (e.g., <code>104.16.0.1-104.16.0.20</code>), or <strong>CIDR blocks</strong> (e.g., <code>104.16.0.0/24</code>).</li>
+  <li>CIDR expansion is capped at <strong>100,000 IPs</strong> per range to prevent memory exhaustion.</li>
+  <li>Running the expansion in a background isolate keeps the UI responsive even for large lists.</li>
+</ul>
+
+<h2 id="chain">Chain (Multi-Hop Proxy Chain)</h2>
+<p>
+  <strong>Chain</strong> combines <strong>two or more</strong> proxy share links or Xray JSON configs (VLESS, VMess, Trojan, SS, SOCKS, or HTTP) into a single Xray JSON profile that routes traffic sequentially: <code>Local → Entry → [Intermediate Hops…] → Exit → Internet</code>.
+</p>
+<h3>Controls &amp; Settings</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hop Links (Entry / Exit / +)</strong></td>
+        <td>2 empty slots</td>
+        <td>Paste share links or raw Xray JSON configs for each hop. You can add intermediate hops, remove extra hops, or swap hops (e.g. swap Entry and Exit).</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port</strong></td>
+        <td><code>10808</code></td>
+        <td>Local SOCKS5 inbound port in the generated Xray JSON profile.</td>
+      </tr>
+      <tr>
+        <td><strong>HTTP Port</strong></td>
+        <td><code>10809</code></td>
+        <td>Local HTTP inbound port in the generated Xray JSON profile.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="load-balancer">Load Balancer</h2>
+<p>
+  <strong>Load Balancer</strong> merges multiple proxy share links or Xray JSON configs (supports single entry or bulk import) into a single Xray JSON config with an Observatory health prober and automatic balancing.
+</p>
+<h3>Balancer, Observatory &amp; Port Settings</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Balancer Strategy</strong></td>
+        <td><code>leastPing</code></td>
+        <td><strong><code>leastPing</code></strong> (recommended): always routes to the lowest-latency working node. <strong><code>roundRobin</code></strong>: cycles through nodes sequentially. <strong><code>random</code></strong>: picks a node at random.</td>
+      </tr>
+      <tr>
+        <td><strong>Observatory Probe URL</strong></td>
+        <td><code>https://www.google.com/generate_204</code></td>
+        <td>URL fetched periodically to measure each proxy node's latency and availability.</td>
+      </tr>
+      <tr>
+        <td><strong>Probe Interval</strong></td>
+        <td><code>3m</code><br>(Quick chips: <code>1m</code>, <code>3m</code>, <code>5m</code>)</td>
+        <td>How often Xray re-probes candidate nodes (supports formats like <code>30s</code>, <code>1m</code>, <code>3m</code>, <code>5m</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Profile Remarks (Name)</strong></td>
+        <td><code>leastping</code></td>
+        <td>Display name/remark written into the generated JSON profile.</td>
+      </tr>
+      <tr>
+        <td><strong>Probe Concurrency</strong></td>
+        <td><code>On</code></td>
+        <td>Probes all candidate nodes concurrently so latency updates finish faster.</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port</strong></td>
+        <td><code>10808</code></td>
+        <td>Local SOCKS5 inbound port.</td>
+      </tr>
+      <tr>
+        <td><strong>HTTP Port (Optional)</strong></td>
+        <td><code>10809</code></td>
+        <td>Optional local HTTP inbound port.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="netlify">Netlify (Netlify Config Generator)</h2>
+<p>
+  <strong>Netlify</strong> generates a batch of <code>vless://</code> <strong>xHTTP</strong> share links by combining every IP with every SNI you provide (inspired by <code>IR_NETLIFY</code>).
+</p>
+<h3>Input Parameters</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Field</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>UUID</strong></td><td>User UUID placed into every generated <code>vless://</code> link.</td></tr>
+      <tr><td><strong>Path</strong></td><td>URL-encoded xHTTP path parameter.</td></tr>
+      <tr><td><strong>Netlify Domain</strong></td><td>Placed into the xHTTP <code>host</code> parameter.</td></tr>
+      <tr><td><strong>xHTTP Object (Extra)</strong></td><td>URL-encoded JSON string placed into the <code>extra</code> parameter.</td></tr>
+      <tr><td><strong>SNIs</strong></td><td>List of candidate SNI hostnames (one per line).</td></tr>
+      <tr><td><strong>IPs</strong></td><td>List of candidate IPs (one per line). Output contains <code>IPs × SNIs</code> total configs, paginated 100 at a time for smooth display.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="patt.html"><span class="page-nav-label">← Previous</span><span class="page-nav-title">Patt Tools</span></a><a class="page-nav-link page-nav-next" href="sms-about.html"><span class="page-nav-label">Next →</span><span class="page-nav-title">SMS & About</span></a></nav>
+        <footer class="doc-footer">
+          <span>Network Checker Documentation — v1.7.4</span>
+          <span><a href="../index.html">Language Select</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub Repository</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

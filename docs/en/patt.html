@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patt Tools — Network Checker Docs</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../fa/patt.html" hreflang="fa">🌐 فارسی</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="Search docs..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">Overview</div>
+<a class="nav-link" href="index.html"><span>Getting Started</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Diagnostics</div>
+<a class="nav-link" href="diagnostics.html"><span>Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Discovery & Scanning</div>
+<a class="nav-link" href="domains-dns.html"><span>Domains, DNS & Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>Edge & CDN Scan</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link active" href="patt.html"><span>Patt Tools</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="patt.html#sni-check"><span>SNI Check</span></a>
+<a class="nav-link" href="patt.html#cloudflare-fix"><span>Patt's Cloudflare Fix</span></a>
+<a class="nav-link" href="patt.html#add-ech"><span>Add ECH</span></a>
+</div>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Config & Utilities</div>
+<a class="nav-link" href="config-tools.html"><span>Config Generators</span></a>
+<a class="nav-link" href="sms-about.html"><span>SMS & About</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">Menu Group · Patt</span>
+<h1>Patt Tools</h1>
+<p class="lead">Three specialized tools grouped under <strong>Patt</strong> for checking SNI spoofing, optimizing Cloudflare VLESS configs, and enabling Encrypted Client Hello (ECH).</p>
+
+<nav class="mini-toc" aria-label="On this page">
+  <div class="mini-toc-title">On this page</div>
+  <ul>
+    <li><a href="#sni-check">SNI Check</a></li>
+    <li><a href="#cloudflare-fix">Patt's Cloudflare Fix</a></li>
+    <li><a href="#add-ech">Add ECH</a></li>
+  </ul>
+</nav>
+
+<h2 id="sni-check">SNI Check (SNI Spoof Check)</h2>
+<p>
+  <strong>SNI Check</strong> resolves a list of target domains, flags blocked or internal IPs (<code>FILTERED</code>), tests whether specified HTTPS ports are open, and optionally checks <code>/cdn-cgi/trace</code> to verify whether the detected IP matches your public IP.
+</p>
+<h3>Controls &amp; Settings</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Targets</strong></td>
+        <td>Built-in list (e.g. <code>hcaptcha.com</code>, <code>chess.com</code>, <code>unpkg.com</code>)</td>
+        <td>Domains to resolve and test. You can edit or replace the list.</td>
+      </tr>
+      <tr>
+        <td><strong>Ports</strong></td>
+        <td><code>443</code><br>(All ports: <code>443, 2053, 2083, 2087, 2096, 8443</code>)</td>
+        <td>Comma-separated HTTPS ports to check on every resolved IP.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout (seconds)</strong></td>
+        <td><code>5</code></td>
+        <td>Max time to wait for each check attempt.</td>
+      </tr>
+      <tr>
+        <td><strong>Retries</strong></td>
+        <td><code>3</code></td>
+        <td>How many times to retry a failing check before marking it failed.</td>
+      </tr>
+      <tr>
+        <td><strong>Concurrency</strong></td>
+        <td><code>20</code></td>
+        <td>How many checks run in parallel.</td>
+      </tr>
+      <tr>
+        <td><strong>Manual IP (optional)</strong></td>
+        <td>Empty (auto-detect)</td>
+        <td>Overrides the expected public IP used during <code>/cdn-cgi/trace</code> verification. When left empty, the app auto-detects your IP via <code>http://chabokan.net/ip/</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cloudflare-fix">Patt's Cloudflare Fix</h2>
+<p>
+  <strong>Patt's Cloudflare Fix</strong> transforms one or more <code>vless://</code> share links into Cloudflare-optimized <strong>Xray JSON</strong> configs with built-in DoH DNS host mappings, customizable TLS parameters, and optional TLS hello fragmentation (<code>finalmask</code>).
+</p>
+<div class="callout warn">
+  <div class="callout-title">Supported input format</div>
+  <p>Input links <strong>must</strong> be <code>vless://</code> with <code>security=tls</code> and transport <code>type=ws</code> or <code>type=xhttp</code>.</p>
+</div>
+
+<h3>Configurable Parameters</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Fingerprint</strong></td>
+        <td><code>unsafe</code></td>
+        <td>uTLS ClientHello fingerprint. Options include <code>unsafe</code>, <code>chrome</code>, <code>firefox</code>, <code>android</code>, <code>randomized</code>, <code>random</code>, <code>edge</code>, <code>safari</code>, <code>360</code>, <code>qq</code>, and <code>ios</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>ALPN</strong></td>
+        <td><code>http/1.1</code></td>
+        <td>Comma-separated ALPN values advertised during the TLS handshake (e.g., <code>h2,http/1.1</code> or <code>http/1.1</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Cipher Suites</strong></td>
+        <td>Preset TLS 1.3 + 1.2 list</td>
+        <td>Custom TLS cipher suite list; includes a quick reset option to restore the default list.</td>
+      </tr>
+      <tr>
+        <td><strong>Finalmask (TCP Fragmentation)</strong></td>
+        <td><code>On</code></td>
+        <td>Enables two-stage packet fragmentation via Xray's <code>finalmask</code>. Defaults — Stage 1: <code>packets=tlshello</code>, <code>lengths=0,104,1</code>, <code>delays=0</code>, <code>maxSplit=0</code>; Stage 2: <code>packets=1-1</code>, <code>lengths=114,1</code>, <code>delays=1</code>, <code>maxSplit=11</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port / HTTP Port</strong></td>
+        <td><code>10808</code> / <code>10809</code></td>
+        <td>Local inbound ports in the generated Xray JSON config.</td>
+      </tr>
+      <tr>
+        <td><strong>Remark Suffix</strong></td>
+        <td><code>-custom</code></td>
+        <td>Text appended to the generated config's remark/name so you can tell it apart from the original.</td>
+      </tr>
+      <tr>
+        <td><strong>DNS DoH Server URL</strong></td>
+        <td><code>https://cloudflare-dns.com/dns-query</code></td>
+        <td>DNS-over-HTTPS resolver configured inside the output JSON alongside built-in Cloudflare/Google/Quad9/AliDNS static host mappings.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="add-ech">Add ECH</h2>
+<p>
+  <strong>Add ECH</strong> converts proxy share links (<strong>VLESS, VMess, Trojan, Shadowsocks, SOCKS, HTTP</strong>) or full <strong>Xray JSON configs</strong> (including multi-hop chains and load balancers) into Xray JSON configurations with <strong>Encrypted Client Hello (ECH)</strong>, FakeDNS, domestic DNS fallback, and routing rules.
+</p>
+
+<h3>Configurable Parameters</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ECH Config List</strong></td>
+        <td><code>cloudflare-ech.com+udp://1.1.1.1</code></td>
+        <td>The ECH configuration source Xray uses to fetch/apply ECH keys for the TLS handshake.</td>
+      </tr>
+      <tr>
+        <td><strong>uTLS Fingerprint</strong></td>
+        <td><code>chrome</code></td>
+        <td>ClientHello TLS fingerprint applied to outgoing proxy outbounds.</td>
+      </tr>
+      <tr>
+        <td><strong>ALPN</strong></td>
+        <td><code>http/1.1</code></td>
+        <td>Comma-separated ALPN list for TLS negotiation.</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port / HTTP Port</strong></td>
+        <td><code>10808</code> / <code>10809</code></td>
+        <td>Local inbound ports for the generated JSON config (HTTP port is optional).</td>
+      </tr>
+      <tr>
+        <td><strong>DoH Server</strong></td>
+        <td><code>https://cloudflare-dns.com/dns-query</code></td>
+        <td>Primary DNS-over-HTTPS server used in the generated config.</td>
+      </tr>
+      <tr>
+        <td><strong>Domestic DNS</strong></td>
+        <td><code>223.5.5.5</code></td>
+        <td>Fallback DNS server for domestic/bootstrap lookups.</td>
+      </tr>
+      <tr>
+        <td><strong>Remark Suffix</strong></td>
+        <td><code>-ech</code></td>
+        <td>Suffix appended to the profile remark name.</td>
+      </tr>
+      <tr>
+        <td><strong>Allow Insecure TLS</strong></td>
+        <td><code>Off</code></td>
+        <td>When enabled, skips server TLS certificate verification (use only if you know why you need it).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="akamai.html"><span class="page-nav-label">← Previous</span><span class="page-nav-title">Akamai</span></a><a class="page-nav-link page-nav-next" href="config-tools.html"><span class="page-nav-label">Next →</span><span class="page-nav-title">Config Generators</span></a></nav>
+        <footer class="doc-footer">
+          <span>Network Checker Documentation — v1.7.4</span>
+          <span><a href="../index.html">Language Select</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub Repository</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

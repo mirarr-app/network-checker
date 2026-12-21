@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دامنه‌ها، DNS و Hunter — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/domains-dns.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link active" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="domains-dns.html#domains"><span>Domains</span></a>
+<a class="nav-link" href="domains-dns.html#dns"><span>DNS</span></a>
+<a class="nav-link" href="domains-dns.html#hunter"><span>Hunter</span></a>
+</div>
+<a class="nav-link" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>ابزارهای Patt</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<a class="nav-link" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">کشف و اسکن</span>
+<h1>Domains، DNS و Hunter</h1>
+<p class="lead">سه ابزار برای بررسی باز بودن وب‌سایت‌ها، تست سرعت سرویس‌دهندگان DNS و کشف DNSهای تمیز در دیتاسنترهای ایرانی.</p>
+
+<nav class="mini-toc" aria-label="در این صفحه">
+  <div class="mini-toc-title">در این صفحه</div>
+  <ul>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#dns">DNS (تست تأخیر)</a></li>
+    <li><a href="#hunter">Hunter (DNS Hunter)</a></li>
+  </ul>
+</nav>
+
+<h2 id="domains">Domains (بررسی دامنه‌ها)</h2>
+<p>
+  <strong>Domains</strong> فهرستی از وب‌سایت‌های پربازدید را بررسی می‌کند تا مشخص شود کدام دامنه‌ها روی شبکه فعلی شما در دسترس هستند. لیست‌ها در دیتابیس محلی ذخیره می‌شوند.
+</p>
+<h3>امکانات و کنترل‌ها</h3>
+<ul>
+  <li><strong>Presetها:</strong> بین لیست پیش‌فرض و لیست‌های سفارشی که می‌سازید جابه‌جا شوید، تغییر نام دهید یا حذف کنید.</li>
+  <li><strong>حالت ویرایش (Edit Mode):</strong> دامنه‌های دلخواه خود را به preset فعال اضافه یا موارد غیرضروری را حذف کنید.</li>
+  <li><strong>وضعیت زنده:</strong> تعداد کل بررسی‌شده، موفق و ناموفق را هم‌زمان نشان می‌دهد.</li>
+</ul>
+
+<h2 id="dns">DNS (تست تأخیر DNS)</h2>
+<p>
+  <strong>DNS</strong> سرعت و در دسترس بودن سرویس‌دهندگان معروف DNS را می‌سنجد (الهام‌گرفته از DNS-XS).
+</p>
+<h3>امکانات و کنترل‌ها</h3>
+<ul>
+  <li><strong>افزودن DNS سفارشی:</strong> آدرس IPv4 سرورهای DNS دلخواه را (هر کدام در یک خط) وارد کنید تا کنار لیست پیش‌فرض تست شوند. هر زمان بخواهید می‌توانید آن‌ها را حذف کنید.</li>
+  <li><strong>مرتب‌سازی:</strong> بر اساس <strong>نام</strong>، <strong>تأخیر (Latency)</strong> یا <strong>وضعیت</strong> (سرورهای موفق بر اساس کم‌ترین تأخیر در بالا).</li>
+</ul>
+
+<h2 id="hunter">Hunter (DNS Hunter)</h2>
+<p>
+  <strong>Hunter</strong> رنج‌های CIDR دیتاسنترها و ISPهای ایرانی را اسکن می‌کند تا <strong>DNSهای تمیز و بدون دستکاری</strong> پیدا کند (سرورهایی که برای دامنه‌های هدف، آی‌پی واقعی برمی‌گردانند) و سپس بررسی می‌کند آیا آن سرورها از <strong>DNS امن</strong> هم پشتیبانی می‌کنند یا خیر.
+</p>
+<h3>تنظیمات و گزینه‌ها</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>گزینه</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>دامنه هدف (Target)</strong></td>
+        <td>X / Twitter (<code>x.com</code>)</td>
+        <td>انتخاب کنید کدام دامنه برای تشخیص تمیز بودن DNS بررسی شود: <strong>X / Twitter</strong> (الگوهای IP کلودفلر)، <strong>YouTube</strong> (الگوهای IP گوگل)، یا <strong>Custom</strong> (هر دامنه دلخواه؛ هر پاسخ معتبر قبول می‌شود).</td>
+      </tr>
+      <tr>
+        <td><strong>رنج‌های CIDR</strong></td>
+        <td>بدون انتخاب</td>
+        <td>رنج‌های ایرانی مورد نظر را از لیست داخلی انتخاب کنید (یا Select All / Clear). برای سرعت مناسب، رنج‌های خیلی بزرگ به ۲۵۶ هاست محدود می‌شوند.</td>
+      </tr>
+      <tr>
+        <td><strong>مرتب‌سازی</strong></td>
+        <td>تأخیر (Latency)</td>
+        <td>مرتب‌سازی نتایج تمیز بر اساس <strong>Latency</strong> یا آدرس <strong>IP</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="callout info">
+  <div class="callout-title">اسکن دومرحله‌ای</div>
+  <p>در مرحله اول DNSهای تمیز کشف می‌شوند؛ در مرحله دوم برنامه به‌صورت خودکار بررسی می‌کند کدام یک از آن‌ها از <strong>DNS امن (Secure DNS)</strong> هم پشتیبانی می‌کنند.</p>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="diagnostics.html"><span class="page-nav-label">قبلی →</span><span class="page-nav-title">بخش Diagnostics</span></a><a class="page-nav-link page-nav-next" href="edge-vs-cdn.html"><span class="page-nav-label">← بعدی</span><span class="page-nav-title">اسکن Edge و CDN</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

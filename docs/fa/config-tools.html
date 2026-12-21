@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساخت و ویرایش کانفیگ — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/config-tools.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>ابزارهای Patt</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link active" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="config-tools.html#vless"><span>VLESS</span></a>
+<a class="nav-link" href="config-tools.html#chain"><span>Chain</span></a>
+<a class="nav-link" href="config-tools.html#load-balancer"><span>Load Balancer</span></a>
+<a class="nav-link" href="config-tools.html#netlify"><span>Netlify</span></a>
+</div>
+<a class="nav-link" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">کانفیگ و ابزارها</span>
+<h1>ساخت و ویرایش کانفیگ</h1>
+<p class="lead">چهار ابزار برای جایگزینی دسته‌جمعی آی‌پی در لینک‌ها، زنجیره‌سازی چند-هاپ، ساخت Load Balancer و تولید کانفیگ‌های Netlify.</p>
+
+<nav class="mini-toc" aria-label="در این صفحه">
+  <div class="mini-toc-title">در این صفحه</div>
+  <ul>
+    <li><a href="#vless">VLESS (ویرایشگر کانفیگ)</a></li>
+    <li><a href="#chain">Chain (چند-هاپ)</a></li>
+    <li><a href="#load-balancer">Load Balancer</a></li>
+    <li><a href="#netlify">Netlify</a></li>
+  </ul>
+</nav>
+
+<h2 id="vless">VLESS (ویرایشگر کانفیگ VLESS)</h2>
+<p>
+  یک یا چند لینک <code>vless://</code> می‌گیرد و آدرس سرور آن‌ها را با تمام آی‌پی‌هایی که وارد می‌کنید جایگزین می‌کند؛ ایده‌آل برای تبدیل یک کانفیگ و فهرستی از آی‌پی‌های تمیز به لینک‌های آماده استفاده.
+</p>
+<ul>
+  <li>از <strong>آی‌پی/هاست تکی</strong>، <strong>بازه IP</strong> (مثل <code>104.16.0.1-104.16.0.20</code>) و <strong>CIDR</strong> (مثل <code>104.16.0.0/24</code>) پشتیبانی می‌کند.</li>
+  <li>برای جلوگیری از مصرف بیش از حد حافظه، هر CIDR حداکثر تا <strong>۱۰۰٬۰۰۰ آی‌پی</strong> باز می‌شود.</li>
+  <li>پردازش در پس‌زمینه (isolate) انجام می‌شود تا رابط کاربری حتی برای لیست‌های بزرگ روان بماند.</li>
+</ul>
+
+<h2 id="chain">Chain (پروفایل چند-هاپ)</h2>
+<p>
+  دو یا چند لینک پروکسی یا فایل Xray JSON (شامل VLESS، VMess، Trojan، SS، SOCKS یا HTTP) را در یک فایل Xray JSON ترکیب می‌کند تا ترافیک به ترتیب از آن‌ها عبور کند:
+  <code>Local ← Entry ← [Hopهای میانی…] ← Exit ← Internet</code>.
+</p>
+<h3>تنظیمات و کنترل‌ها</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>هاپ‌ها (Entry / Exit / +)</strong></td>
+        <td>۲ جایگاه خالی</td>
+        <td>لینک اشتراک یا Xray JSON هر هاپ را وارد کنید. می‌توانید هاپ میانی اضافه/حذف کنید یا جای هاپ‌ها را عوض کنید (مثلاً جابه‌جایی Entry و Exit).</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port</strong></td>
+        <td><code>10808</code></td>
+        <td>پورت ورودی محلی SOCKS5 در پروفایل خروجی.</td>
+      </tr>
+      <tr>
+        <td><strong>HTTP Port</strong></td>
+        <td><code>10809</code></td>
+        <td>پورت ورودی محلی HTTP در پروفایل خروجی.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="load-balancer">Load Balancer (توزیع بار)</h2>
+<p>
+  چند لینک پروکسی یا کانفیگ Xray JSON (ورود تکی یا دسته‌جمعی) را در یک فایل Xray JSON ادغام می‌کند و با کمک Observatory سلامت آن‌ها را بررسی و ترافیک را به‌صورت خودکار توزیع می‌کند.
+</p>
+<h3>تنظیمات Balancer، Observatory و پورت‌ها</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Balancer Strategy</strong></td>
+        <td><code>leastPing</code></td>
+        <td><strong><code>leastPing</code></strong> (پیشنهادی): همیشه نود با کم‌ترین تأخیر را انتخاب می‌کند. <strong><code>roundRobin</code></strong>: به‌صورت نوبتی بین نودها می‌چرخد. <strong><code>random</code></strong>: نود را تصادفی انتخاب می‌کند.</td>
+      </tr>
+      <tr>
+        <td><strong>Observatory Probe URL</strong></td>
+        <td><code>https://www.google.com/generate_204</code></td>
+        <td>آدرسی که به‌صورت دوره‌ای برای سنجش سلامت و تأخیر هر نود تست می‌شود.</td>
+      </tr>
+      <tr>
+        <td><strong>Probe Interval</strong></td>
+        <td><code>3m</code><br>(دکمه‌های سریع: <code>1m</code>، <code>3m</code>، <code>5m</code>)</td>
+        <td>فاصله زمانی بین هر دور تست سلامت نودها (مثلاً <code>30s</code>، <code>1m</code>، <code>3m</code>، <code>5m</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Profile Remarks (نام)</strong></td>
+        <td><code>leastping</code></td>
+        <td>نام/remark پروفایل تولیدشده.</td>
+      </tr>
+      <tr>
+        <td><strong>Probe Concurrency</strong></td>
+        <td><code>روشن</code></td>
+        <td>همه نودها را هم‌زمان تست می‌کند تا به‌روزرسانی پینگ سریع‌تر انجام شود.</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port</strong></td>
+        <td><code>10808</code></td>
+        <td>پورت ورودی محلی SOCKS5.</td>
+      </tr>
+      <tr>
+        <td><strong>HTTP Port (اختیاری)</strong></td>
+        <td><code>10809</code></td>
+        <td>پورت ورودی محلی HTTP (اختیاری).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="netlify">Netlify (مولد کانفیگ Netlify)</h2>
+<p>
+  با ترکیب تمام IPها و تمام SNIهایی که وارد می‌کنید، دسته‌ای از لینک‌های <code>vless://</code> با ترنسپورت <strong>xHTTP</strong> تولید می‌کند (الهام‌گرفته از <code>IR_NETLIFY</code>).
+</p>
+<h3>فیلدهای ورودی</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>فیلد</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>UUID</strong></td><td>شناسه UUID کاربر که در تمام لینک‌های خروجی قرار می‌گیرد.</td></tr>
+      <tr><td><strong>Path</strong></td><td>مقدار path (کدگذاری‌شده با URL) برای xHTTP.</td></tr>
+      <tr><td><strong>Netlify Domain</strong></td><td>دامنه نتلیفای شما که در پارامتر <code>host</code> قرار می‌گیرد.</td></tr>
+      <tr><td><strong>xHTTP Object (Extra)</strong></td><td>شیء JSON اضافی (کدگذاری‌شده با URL) برای پارامتر <code>extra</code>.</td></tr>
+      <tr><td><strong>SNIs</strong></td><td>لیست SNIهای پیشنهادی (هر کدام در یک خط).</td></tr>
+      <tr><td><strong>IPs</strong></td><td>لیست IPهای پیشنهادی (هر کدام در یک خط). خروجی شامل <code>تعداد IP × تعداد SNI</code> لینک است و برای سرعت نمایش در صفحه‌های ۱۰۰تایی نشان داده می‌شود.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="patt.html"><span class="page-nav-label">قبلی →</span><span class="page-nav-title">ابزارهای Patt</span></a><a class="page-nav-link page-nav-next" href="sms-about.html"><span class="page-nav-label">← بعدی</span><span class="page-nav-title">پیامک و درباره برنامه</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

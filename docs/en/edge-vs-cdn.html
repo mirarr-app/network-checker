@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edge Scan vs. CDN Scan — Network Checker Docs</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../fa/edge-vs-cdn.html" hreflang="fa">🌐 فارسی</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="Search docs..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">Overview</div>
+<a class="nav-link" href="index.html"><span>Getting Started</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Diagnostics</div>
+<a class="nav-link" href="diagnostics.html"><span>Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Discovery & Scanning</div>
+<a class="nav-link" href="domains-dns.html"><span>Domains, DNS & Hunter</span></a>
+<a class="nav-link active" href="edge-vs-cdn.html"><span>Edge & CDN Scan</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="edge-vs-cdn.html#comparison"><span>Edge vs. CDN</span></a>
+<a class="nav-link" href="edge-vs-cdn.html#edge"><span>Edge IP Scanner</span></a>
+<a class="nav-link" href="edge-vs-cdn.html#cdn"><span>CDN Config Scan</span></a>
+</div>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>Patt Tools</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Config & Utilities</div>
+<a class="nav-link" href="config-tools.html"><span>Config Generators</span></a>
+<a class="nav-link" href="sms-about.html"><span>SMS & About</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">Discovery &amp; Scanning · Key Comparison</span>
+<h1>Edge IP Scanner &amp; CDN Config Scan</h1>
+<p class="lead">Both tools help you find working CDN IPs, but they work in fundamentally different ways. Picking the right one saves time and gives you better results.</p>
+
+<nav class="mini-toc" aria-label="On this page">
+  <div class="mini-toc-title">On this page</div>
+  <ul>
+    <li><a href="#comparison">Edge vs. CDN: What's the difference?</a></li>
+    <li><a href="#edge">Edge IP Scanner</a></li>
+    <li><a href="#cdn">CDN Config Scan (Xray)</a></li>
+  </ul>
+</nav>
+
+<h2 id="comparison">Edge Scan vs. CDN Scan: What's the Difference?</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Aspect</th>
+        <th>Edge Scan (<code>Edge</code>)</th>
+        <th>CDN Scan (<code>CDN Scan</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>How it tests</strong></td>
+        <td>Simulates a direct TCP + TLS/HTTPS connection (with optional download test) and checks if the IP responds.</td>
+        <td>Launches the real <strong>Xray core</strong> with your actual JSON config and fetches a test URL through each IP.</td>
+      </tr>
+      <tr>
+        <td><strong>Speed</strong></td>
+        <td><strong>Faster</strong> — lightweight checks; you can raise the number of concurrent workers in Settings to scan more IPs at once.</td>
+        <td><strong>Slower</strong> — each test runs through Xray, though it is still faster than testing real delay one-by-one inside Xray clients.</td>
+      </tr>
+      <tr>
+        <td><strong>Accuracy</strong></td>
+        <td>Good for quick discovery and filtering out dead IPs, but does not guarantee your specific proxy config (path, WS/xHTTP, fragment, auth) will pass traffic.</td>
+        <td><strong>More accurate</strong> — if an IP succeeds in CDN Scan, it actually connected using your real configuration.</td>
+      </tr>
+      <tr>
+        <td><strong>Best workflow</strong></td>
+        <td>Use first to quickly narrow large IP ranges down to responsive candidates.</td>
+        <td>Use when you want verified, ready-to-use IPs for a real Xray/v2rayNG configuration.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">Recommended workflow</div>
+  <p>Run <strong>Edge</strong> when you want speed and broad scanning across Cloudflare, Vercel, or Fastly ranges. Run <strong>CDN Scan</strong> when you already have an Xray JSON config and want results comparable to <em>real delay</em> testing inside Xray clients—only faster.</p>
+</div>
+
+<h2 id="edge">Edge IP Scanner</h2>
+<p>
+  <strong>Edge</strong> tests lists of IP addresses or CIDR ranges over HTTPS/TLS using a configurable SNI domain.
+  It includes quick domain chips for <code>chatgpt.com</code> (default), <code>vercel.com</code>, and <code>fastly.com</code>, plus support for any custom domain behind Cloudflare (including Iranian ranges that sit behind Cloudflare).
+</p>
+<p>You can copy results either as <strong>IPs only</strong> or <strong>with latency &amp; speed details</strong>, filter results (All, Excellent, Good, Average), and shuffle input lines before scanning.</p>
+
+<h3>Edge Scan Settings</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Test Domain (SNI)</strong></td>
+        <td><code>chatgpt.com</code></td>
+        <td>The hostname sent in TLS SNI and the HTTP <code>Host</code> header. Any domain hosted behind Cloudflare can be used; for Vercel, use <code>vercel.com</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Test Path</strong></td>
+        <td><code>/</code></td>
+        <td>The HTTP path requested after the TLS handshake completes.</td>
+      </tr>
+      <tr>
+        <td><strong>Port</strong></td>
+        <td><code>443</code></td>
+        <td>Target TCP port to connect to on each IP.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout (s)</strong></td>
+        <td><code>3</code></td>
+        <td>Maximum seconds to wait for connecting/responding per IP before marking it failed.</td>
+      </tr>
+      <tr>
+        <td><strong>Concurrent Workers</strong></td>
+        <td><code>20</code> <span class="badge">Hint: 100</span></td>
+        <td>How many IPs are scanned at the same time. Increase this to scan faster—especially on strong desktop connections—but avoid setting it so high that your OS runs out of file descriptors or saturates your link.</td>
+      </tr>
+      <tr>
+        <td><strong>Test Download</strong></td>
+        <td><code>On</code></td>
+        <td>When enabled, downloads a small payload (100 KB) after connecting to measure download speed in addition to latency. Turn it off if you only want latency and faster sweeps.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout warn" id="linux-ulimit">
+  <div class="callout-title">Linux note for large scans</div>
+  <p>If you plan to scan a large number of IPs with high concurrency on Linux, raise your shell limits before launching the app (resets after reboot):</p>
+  <pre><code>ulimit -S -c unlimited -d unlimited -f unlimited -i unlimited -l unlimited -m unlimited -n 65535 -q unlimited -s unlimited -t unlimited -u 65535 -v unlimited -x unlimited</code></pre>
+</div>
+
+<h2 id="cdn">CDN Config Scan <span class="badges"><span class="badge desktop">Linux</span><span class="badge desktop">Windows</span><span class="badge android">Android</span></span></h2>
+<p>
+  <strong>CDN Scan</strong> runs a 4-step wizard powered by the real <strong>Xray core</strong> (inspired by Morteza Bashsiz's CFScanner):
+  <strong>1. Binary Setup</strong> → <strong>2. Config Input</strong> → <strong>3. IP Input</strong> → <strong>4. Scanning</strong>.
+</p>
+<ul>
+  <li>On <strong>Android</strong>, the Xray binary and geo files are bundled and extracted automatically.</li>
+  <li>On <strong>Linux &amp; Windows</strong>, the app downloads the Xray release binary (or lets you pick a version in Settings → Change).</li>
+  <li><strong>Built-in IP presets</strong> include Cloudflare (first usable host per <code>/24</code> so you don't generate millions of tests), Fastly, Amazon CloudFront, Gcore, CDNvideo, Alibaba Cloud, Tencent Cloud, CDN77, Edgio, Bunny.net, KeyCDN, CacheFly, Azure Front Door, Google Cloud CDN, Imperva, Leaseweb, and Baidu AI Cloud.</li>
+</ul>
+
+<h3>How to prepare your Xray JSON config (from v2rayNG)</h3>
+<ol>
+  <li>Paste your default <code>vless://</code> configuration into <strong>v2rayNG</strong>.</li>
+  <li>Open <strong>Routing settings</strong> in v2rayNG and turn <strong>everything off</strong>.</li>
+  <li>Open v2rayNG <strong>Settings</strong> and turn <strong>Mux off</strong>.</li>
+  <li>If you want to scan <strong>with Fragment</strong>, turn it on and set your values; otherwise turn it off.</li>
+  <li>Tap the <strong>Share</strong> button next to your configuration and choose <strong>Export full configuration to clipboard</strong>.</li>
+  <li>Paste that JSON into Step 2 of <strong>CDN Scan</strong>.</li>
+</ol>
+
+<h3>CDN Scan Settings</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Parallel Tests</strong></td>
+        <td><code>2 × CPU cores</code></td>
+        <td>Number of Xray instances/tests run simultaneously. Increasing this speeds up scanning, but setting it above <code>8 × CPU cores</code> displays a warning because very high parallelism can overload your device.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout (seconds)</strong></td>
+        <td><code>10</code></td>
+        <td>Maximum time to wait for each IP test through Xray before counting it as failed.</td>
+      </tr>
+      <tr>
+        <td><strong>Test URL</strong></td>
+        <td><code>https://www.google.com/generate_204</code></td>
+        <td>The URL fetched through the Xray proxy to verify real end-to-end connectivity and measure delay.</td>
+      </tr>
+      <tr>
+        <td><strong>Base Port</strong></td>
+        <td><code>10808</code></td>
+        <td>Starting local port assigned to the temporary Xray instances spawned during scanning. Change this if another app on your machine is already using that port range.</td>
+      </tr>
+      <tr>
+        <td><strong>Xray Version</strong> <span class="badge desktop">Desktop</span></td>
+        <td>Latest installed</td>
+        <td>Shows the active Xray binary version (on Android it shows <code>Xray (Bundled)</code>). On desktop, tap <strong>Change</strong> to download a different version.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="domains-dns.html"><span class="page-nav-label">← Previous</span><span class="page-nav-title">Domains, DNS & Hunter</span></a><a class="page-nav-link page-nav-next" href="masque-scout.html"><span class="page-nav-label">Next →</span><span class="page-nav-title">Masque Scout</span></a></nav>
+        <footer class="doc-footer">
+          <span>Network Checker Documentation — v1.7.4</span>
+          <span><a href="../index.html">Language Select</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub Repository</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

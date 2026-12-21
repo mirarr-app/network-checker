@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ابزارهای Patt — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/patt.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link active" href="patt.html"><span>ابزارهای Patt</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="patt.html#sni-check"><span>SNI Check</span></a>
+<a class="nav-link" href="patt.html#cloudflare-fix"><span>Patt's Cloudflare Fix</span></a>
+<a class="nav-link" href="patt.html#add-ech"><span>Add ECH</span></a>
+</div>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<a class="nav-link" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">گروه منو · Patt</span>
+<h1>ابزارهای Patt</h1>
+<p class="lead">سه ابزار تخصصی زیرمجموعه <strong>Patt</strong> برای بررسی SNI Spoof، بهینه‌سازی کانفیگ‌های کلودفلر و فعال‌سازی ECH.</p>
+
+<nav class="mini-toc" aria-label="در این صفحه">
+  <div class="mini-toc-title">در این صفحه</div>
+  <ul>
+    <li><a href="#sni-check">SNI Check</a></li>
+    <li><a href="#cloudflare-fix">Patt's Cloudflare Fix</a></li>
+    <li><a href="#add-ech">Add ECH</a></li>
+  </ul>
+</nav>
+
+<h2 id="sni-check">SNI Check (بررسی SNI Spoof)</h2>
+<p>
+  <strong>SNI Check</strong> لیست دامنه‌های هدف را resolve می‌کند، آی‌پی‌های مسدود یا داخلی را با برچسب <code>FILTERED</code> جدا می‌کند، باز بودن پورت‌های HTTPS مشخص‌شده را می‌سنجد و از طریق <code>/cdn-cgi/trace</code> بررسی می‌کند آیا IP دیده‌شده با IP عمومی شما یکی است یا نه.
+</p>
+<h3>تنظیمات و گزینه‌ها</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Targets (دامنه‌ها)</strong></td>
+        <td>لیست داخلی (مثل <code>hcaptcha.com</code>، <code>chess.com</code>، <code>unpkg.com</code>)</td>
+        <td>دامنه‌هایی که resolve و آزمایش می‌شوند؛ قابل ویرایش و جایگزینی هستند.</td>
+      </tr>
+      <tr>
+        <td><strong>Ports (پورت‌ها)</strong></td>
+        <td><code>443</code><br>(همه پورت‌ها: <code>443, 2053, 2083, 2087, 2096, 8443</code>)</td>
+        <td>پورت‌های HTTPS (با کاما جدا شده) که روی هر IP بررسی می‌شوند.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout (seconds)</strong></td>
+        <td><code>5</code></td>
+        <td>حداکثر زمان انتظار برای هر تلاش بررسی.</td>
+      </tr>
+      <tr>
+        <td><strong>Retries</strong></td>
+        <td><code>3</code></td>
+        <td>تعداد تلاش مجدد پیش از ناموفق اعلام کردن یک هدف.</td>
+      </tr>
+      <tr>
+        <td><strong>Concurrency</strong></td>
+        <td><code>20</code></td>
+        <td>تعداد بررسی‌هایی که هم‌زمان اجرا می‌شوند.</td>
+      </tr>
+      <tr>
+        <td><strong>Manual IP (اختیاری)</strong></td>
+        <td>خالی (تشخیص خودکار)</td>
+        <td>IP عمومی مورد انتظار برای تطابق در <code>/cdn-cgi/trace</code>. اگر خالی بگذارید، برنامه خودکار IP شما را از <code>http://chabokan.net/ip/</code> تشخیص می‌دهد.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cloudflare-fix">Patt's Cloudflare Fix</h2>
+<p>
+  این ابزار لینک‌های <code>vless://</code> را به کانفیگ‌های بهینه‌شده <strong>Xray JSON</strong> مخصوص کلودفلر تبدیل می‌کند؛ شامل نگاشت‌های DNS DoH، تنظیمات دقیق TLS و قابلیت فرگمنت (<code>finalmask</code>).
+</p>
+<div class="callout warn">
+  <div class="callout-title">فرمت ورودی پشتیبانی‌شده</div>
+  <p>لینک ورودی <strong>باید</strong> از نوع <code>vless://</code> با <code>security=tls</code> و یکی از ترنسپورت‌های <code>type=ws</code> یا <code>type=xhttp</code> باشد.</p>
+</div>
+
+<h3>پارامترهای قابل تنظیم</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Fingerprint</strong></td>
+        <td><code>unsafe</code></td>
+        <td>اثر انگشت uTLS. گزینه‌ها: <code>unsafe</code>، <code>chrome</code>، <code>firefox</code>، <code>android</code>، <code>randomized</code>، <code>random</code>، <code>edge</code>، <code>safari</code>، <code>360</code>، <code>qq</code> و <code>ios</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>ALPN</strong></td>
+        <td><code>http/1.1</code></td>
+        <td>مقادیر ALPN جداشده با کاما در هندشیک TLS (مثلاً <code>h2,http/1.1</code> یا <code>http/1.1</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Cipher Suites</strong></td>
+        <td>لیست آماده TLS 1.3 + 1.2</td>
+        <td>فهرست cipher suiteهای TLS با امکان بازگرداندن سریع به مقدار پیش‌فرض.</td>
+      </tr>
+      <tr>
+        <td><strong>Finalmask (TCP Fragmentation)</strong></td>
+        <td><code>روشن</code></td>
+        <td>فرگمنت دومرحله‌ای با <code>finalmask</code> در Xray. پیش‌فرض‌ها — مرحله ۱: <code>packets=tlshello</code>، <code>lengths=0,104,1</code>، <code>delays=0</code>، <code>maxSplit=0</code>؛ مرحله ۲: <code>packets=1-1</code>، <code>lengths=114,1</code>، <code>delays=1</code>، <code>maxSplit=11</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port / HTTP Port</strong></td>
+        <td><code>10808</code> / <code>10809</code></td>
+        <td>پورت‌های ورودی محلی در فایل Xray JSON خروجی.</td>
+      </tr>
+      <tr>
+        <td><strong>Remark Suffix</strong></td>
+        <td><code>-custom</code></td>
+        <td>پسوندی که به نام/remark کانفیگ اضافه می‌شود تا از نسخه اصلی متمایز شود.</td>
+      </tr>
+      <tr>
+        <td><strong>DNS DoH Server URL</strong></td>
+        <td><code>https://cloudflare-dns.com/dns-query</code></td>
+        <td>سرور DNS-over-HTTPS قرارگرفته در خروجی JSON همراه با نگاشت‌های ثابت DNS کلودفلر، گوگل، Quad9 و AliDNS.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="add-ech">Add ECH (افزودن ECH)</h2>
+<p>
+  <strong>Add ECH</strong> لینک‌های اشتراک پروکسی (<strong>VLESS، VMess، Trojan، Shadowsocks، SOCKS و HTTP</strong>) یا فایل‌های <strong>Xray JSON</strong> (حتی زنجیره و Load Balancer) را به کانفیگ Xray JSON با <strong>Encrypted Client Hello (ECH)</strong>، FakeDNS، DNS داخلی پشتیبان و قوانین مسیریابی تبدیل می‌کند.
+</p>
+
+<h3>پارامترهای قابل تنظیم</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ECH Config List</strong></td>
+        <td><code>cloudflare-ech.com+udp://1.1.1.1</code></td>
+        <td>منبع تنظیمات ECH که Xray برای دریافت/اعمال کلیدهای ECH در هندشیک TLS استفاده می‌کند.</td>
+      </tr>
+      <tr>
+        <td><strong>uTLS Fingerprint</strong></td>
+        <td><code>chrome</code></td>
+        <td>اثر انگشت TLS کلاینت که روی outboundهای خروجی اعمال می‌شود.</td>
+      </tr>
+      <tr>
+        <td><strong>ALPN</strong></td>
+        <td><code>http/1.1</code></td>
+        <td>لیست ALPN جداشده با کاما برای مذاکره TLS.</td>
+      </tr>
+      <tr>
+        <td><strong>SOCKS Port / HTTP Port</strong></td>
+        <td><code>10808</code> / <code>10809</code></td>
+        <td>پورت‌های ورودی محلی در کانفیگ خروجی (پورت HTTP اختیاری است).</td>
+      </tr>
+      <tr>
+        <td><strong>DoH Server</strong></td>
+        <td><code>https://cloudflare-dns.com/dns-query</code></td>
+        <td>سرور اصلی DNS-over-HTTPS در کانفیگ خروجی.</td>
+      </tr>
+      <tr>
+        <td><strong>Domestic DNS</strong></td>
+        <td><code>223.5.5.5</code></td>
+        <td>سرور DNS پشتیبان برای درخواست‌های داخلی/اولیه.</td>
+      </tr>
+      <tr>
+        <td><strong>Remark Suffix</strong></td>
+        <td><code>-ech</code></td>
+        <td>پسوند اضافه‌شده به نام پروفایل خروجی.</td>
+      </tr>
+      <tr>
+        <td><strong>Allow Insecure TLS</strong></td>
+        <td><code>خاموش</code></td>
+        <td>در صورت روشن بودن، بررسی گواهی TLS سرور را رد می‌کند (فقط در صورت ضرورت روشن کنید).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="akamai.html"><span class="page-nav-label">قبلی →</span><span class="page-nav-title">Akamai</span></a><a class="page-nav-link page-nav-next" href="config-tools.html"><span class="page-nav-label">← بعدی</span><span class="page-nav-title">ساخت و ویرایش کانفیگ</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

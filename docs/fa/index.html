@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شروع سریع و معرفی — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/index.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link active" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>ابزارهای Patt</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<a class="nav-link" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">خوش آمدید · نسخه 1.7.4</span>
+<h1>مستندات Network Checker</h1>
+<p class="lead">
+  <strong>Network Checker</strong> مجموعه‌ای از ابزارهای شبکه برای اندروید، ویندوز و لینوکس است که به شما کمک می‌کند
+  وضعیت اینترنت را عیب‌یابی کنید، آی‌پی و SNI و DNS سالم پیدا کنید، و کانفیگ‌های پروکسی را بسازید یا بهینه کنید.
+  در این راهنما توضیح داده‌ایم که <strong>هر بخش منو دقیقاً چه کاری انجام می‌دهد</strong>،
+  <strong>چه زمانی باید از آن استفاده کنید</strong> و <strong>هر تنظیم چه اثری دارد</strong>.
+</p>
+
+<div class="callout info">
+  <div class="callout-title">تازه برنامه را نصب کرده‌اید؟</div>
+  <p>لازم نیست از همه ابزارها استفاده کنید! بیشتر کاربران بسته به نیازشان فقط با ۱ تا ۳ بخش کار می‌کنند. از جدول راهنمای سریع زیر شروع کنید.</p>
+</div>
+
+<h2>کدام ابزار مناسب کار من است؟</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>می‌خواهم…</th>
+        <th>از این بخش استفاده کنم</th>
+        <th>چرا؟</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>بفهمم دقیقاً چه چیزی روی اینترنت من مختل یا مسدود است</td>
+        <td><a href="diagnostics.html#internet-diagnostics">Diagnostics ← Internet Diagnostics</a></td>
+        <td>همه تست‌ها را خودکار اجرا می‌کند و گزارشی آماده برای بررسی یا تحلیل با هوش مصنوعی می‌سازد.</td>
+      </tr>
+      <tr>
+        <td>IP عمومی، نشت DNS/IP، خلوص IP یا split-routing را ببینم</td>
+        <td><a href="diagnostics.html#ip-info">Diagnostics ← IP info</a></td>
+        <td>ASN، موقعیت، امتیاز خلوص، آی‌پی خروجی هر سایت، تأخیر و WHOIS را نمایش می‌دهد.</td>
+      </tr>
+      <tr>
+        <td>برای کانفیگ واقعی VLESS/Xray خود آی‌پی تمیز پیدا کنم (دقیق‌ترین روش)</td>
+        <td><a href="edge-vs-cdn.html#cdn">CDN Scan</a></td>
+        <td>تست را با کانفیگ JSON واقعی و هسته Xray انجام می‌دهد؛ کندتر از Edge است ولی نتیجه‌اش مطمئن‌تر است.</td>
+      </tr>
+      <tr>
+        <td>تعداد زیادی آی‌پی کلودفلر، ورسل یا فستلی را سریع اسکن کنم</td>
+        <td><a href="edge-vs-cdn.html#edge">Edge</a></td>
+        <td>اتصال TLS/HTTPS را شبیه‌سازی می‌کند و با تعداد worker بالا خیلی سریع‌تر اسکن می‌کند.</td>
+      </tr>
+      <tr>
+        <td>SNI سالم برای کانفیگ‌های Aether (اِتر) پیدا کنم</td>
+        <td><a href="masque-scout.html#sni-scan">Masque Scout ← SNI Scan</a></td>
+        <td>تست واقعی آپلود انجام می‌دهد (توصیه Patterniha حداقل ۱۵ مگابایت برای هر SNI است).</td>
+      </tr>
+      <tr>
+        <td>آی‌پی‌های Akamai را برای کلاینت سایفون شیر و خورشید اسکن کنم</td>
+        <td><a href="akamai.html">Akamai</a></td>
+        <td>اسکنر سریع پورت TCP که مخصوص همین کار ساخته شده است.</td>
+      </tr>
+      <tr>
+        <td>کانفیگ VLESS یا پروکسی را با فرگمنت یا ECH اصلاح و تقویت کنم</td>
+        <td><a href="patt.html">Patt ← Cloudflare Fix / Add ECH</a></td>
+        <td>کانفیگ آماده Xray JSON با تنظیمات بهینه TLS، DNS و مسیریابی می‌سازد.</td>
+      </tr>
+      <tr>
+        <td>چند کانفیگ را به هم زنجیر کنم یا روی آن‌ها load balancing بگذارم</td>
+        <td><a href="config-tools.html#chain">Chain</a> یا <a href="config-tools.html#load-balancer">Load Balancer</a></td>
+        <td>یک فایل Xray JSON یکپارچه برای چند-هاپ یا انتخاب خودکار کم‌ترین پینگ می‌سازد.</td>
+      </tr>
+      <tr>
+        <td>کانفیگ را بدون مسدود شدن از طریق پیامک بفرستم</td>
+        <td><a href="sms-about.html#sms">SMS</a> <span class="badge android">فقط اندروید</span></td>
+        <td>حروف انگلیسی کانفیگ را به کاراکترهای فارسی تبدیل و در گوشی مقصد دوباره رمزگشایی می‌کند.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>نقشه کامل منوی برنامه</h2>
+<div class="card-grid">
+  <a class="card" href="diagnostics.html">
+    <div class="card-title">Diagnostics <span class="badge">گروه منو</span></div>
+    <p>شامل <strong>Internet Diagnostics</strong> (مجموعه تست خودکار) و <strong>IP info</strong> (بررسی IP عمومی، خلوص و نشت).</p>
+  </a>
+  <a class="card" href="domains-dns.html">
+    <div class="card-title">Domains، DNS و Hunter</div>
+    <p>بررسی دسترسی به وب‌سایت‌ها، تست سرعت DNSها و پیدا کردن DNSهای تمیز در دیتاسنترهای ایرانی.</p>
+  </a>
+  <a class="card" href="edge-vs-cdn.html">
+    <div class="card-title">Edge و CDN Scan <span class="badge recommended">اصلی</span></div>
+    <p>مقایسه کامل اسکن سریع شبیه‌سازی‌شده (<strong>Edge</strong>) و تست دقیق با هسته Xray (<strong>CDN Scan</strong>).</p>
+  </a>
+  <a class="card" href="masque-scout.html">
+    <div class="card-title">Masque Scout <span class="badge">Aether</span></div>
+    <p>توضیح اینکه اسکن H3/H2 حالا خودکار در هسته اِتر انجام می‌شود و راهنمای تست آپلود <strong>SNI Scan</strong>.</p>
+  </a>
+  <a class="card" href="akamai.html">
+    <div class="card-title">Akamai</div>
+    <p>اسکنر سریع پورت TCP ساخته شده برای کلاینت سایفون <strong>شیر و خورشید</strong>.</p>
+  </a>
+  <a class="card" href="patt.html">
+    <div class="card-title">Patt <span class="badge">گروه منو</span></div>
+    <p>شامل <strong>SNI Check</strong>، <strong>Patt's Cloudflare Fix</strong> و <strong>Add ECH</strong>.</p>
+  </a>
+  <a class="card" href="config-tools.html">
+    <div class="card-title">ابزارهای ساخت کانفیگ</div>
+    <p>ویرایشگر دسته‌جمعی <strong>VLESS</strong>، ساخت <strong>Chain</strong>، <strong>Load Balancer</strong> و <strong>Netlify</strong>.</p>
+  </a>
+  <a class="card" href="sms-about.html">
+    <div class="card-title">SMS و About</div>
+    <p>رمزگذار پیامک (فقط اندروید) و اطلاعات نسخه و مخزن گیت‌هاب برنامه.</p>
+  </a>
+</div>
+
+<h2>پشتیبانی پلتفرم‌ها</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>پلتفرم</th><th>توضیحات</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge android">Android</span></td>
+        <td>تمام امکانات در دسترس هستند؛ از جمله <strong>SMS Encoder</strong> (فقط اندروید) و <strong>CDN Scan</strong> (با هسته Xray داخلی).</td>
+      </tr>
+      <tr>
+        <td><span class="badge desktop">Windows</span></td>
+        <td>تمام امکانات به‌جز SMS Encoder. بخش <strong>CDN Scan</strong> هسته Xray را در مرحله راه‌اندازی دانلود می‌کند.</td>
+      </tr>
+      <tr>
+        <td><span class="badge desktop">Linux</span></td>
+        <td>تمام امکانات به‌جز SMS Encoder. برای اسکن‌های حجیم Edge، به <a href="edge-vs-cdn.html#linux-ulimit">نکته <code>ulimit</code> لینوکس</a> سر بزنید.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><div></div><a class="page-nav-link page-nav-next" href="diagnostics.html"><span class="page-nav-label">← بعدی</span><span class="page-nav-title">بخش Diagnostics</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

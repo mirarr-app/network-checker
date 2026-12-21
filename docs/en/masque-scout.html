@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masque Scout — Network Checker Docs</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../fa/masque-scout.html" hreflang="fa">🌐 فارسی</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="Search docs..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">Overview</div>
+<a class="nav-link" href="index.html"><span>Getting Started</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Diagnostics</div>
+<a class="nav-link" href="diagnostics.html"><span>Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Discovery & Scanning</div>
+<a class="nav-link" href="domains-dns.html"><span>Domains, DNS & Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>Edge & CDN Scan</span></a>
+<a class="nav-link active" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>Patt Tools</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Config & Utilities</div>
+<a class="nav-link" href="config-tools.html"><span>Config Generators</span></a>
+<a class="nav-link" href="sms-about.html"><span>SMS & About</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">Discovery &amp; Scanning · Aether / MASQUE</span>
+<h1>Masque Scout</h1>
+<p class="lead">Tools originally created for <strong>Aether</strong> (Cloudflare MASQUE), divided into endpoint scanners (<strong>H3 / H2</strong>) and an upload-tested <strong>SNI Scanner</strong>.</p>
+
+<div class="callout warn">
+  <div class="callout-title">Important: H3 / H2 vs. SNI Scan today</div>
+  <ul>
+    <li><strong>H3 &amp; H2 IP Scans <span class="badge legacy">Now automatic in Aether</span>:</strong> These sections were originally built to manually find MASQUE endpoints for Aether. <strong>Aether core now handles this automatically</strong>, so most users no longer need to run H3/H2 IP scans manually.</li>
+    <li><strong>SNI Scan <span class="badge recommended">Still actively useful</span>:</strong> Still very useful for finding working SNIs for Aether configs using proper upload testing recommended by <strong>Patterniha</strong>.</li>
+  </ul>
+</div>
+
+<h2 id="sni-scan">SNI Scan (Recommended for Aether)</h2>
+<p>
+  Simple TLS handshakes often produce false positives because throttled or blocked SNIs may connect initially and then stall during real data transfer.
+  <strong>SNI Scan</strong> tests each candidate SNI against a Cloudflare MASQUE gateway by verifying <code>/cdn-cgi/trace</code> (optional) and <strong>actually uploading data</strong> to measure sustained upload speed.
+</p>
+
+<div class="callout tip">
+  <div class="callout-title">Patterniha's upload size recommendation: 15 MB</div>
+  <p>
+    <strong>Patterniha recommends uploading at least 15 MB for each SNI</strong> to reliably catch SNIs that connect briefly and then get throttled or dropped.
+    You can select <code>15 MB</code> inside <strong>SNI Scanner Settings → Upload Test Size</strong>.
+    The default is intentionally set to <strong>5 MB</strong> so you do not accidentally waste internet traffic.
+  </p>
+</div>
+
+<h3>SNI Scanner Settings</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Auto-Select Fastest H2</strong></td>
+        <td><code>On</code></td>
+        <td>Automatically runs a quick parallel HTTP/2 pre-check across MASQUE seed endpoints (and any working H2/H3 endpoints) before scanning SNIs to choose the fastest reachable gateway.</td>
+      </tr>
+      <tr>
+        <td><strong>Manual Gateway IP:Port</strong></td>
+        <td><code>162.159.196.1:443</code></td>
+        <td>Only shown when <em>Auto-Select Fastest H2</em> is turned off. Lets you point the SNI upload test at a specific MASQUE/Cloudflare gateway IP and port.</td>
+      </tr>
+      <tr>
+        <td><strong>Upload Test Size</strong></td>
+        <td><code>5 MB</code><br>(Choices: <code>1 MB</code>, <code>5 MB</code>, <code>15 MB</code>)</td>
+        <td>Total upload payload sent per SNI. Kept at <strong>5 MB</strong> by default to save traffic; switch to <strong>15 MB</strong> for the most reliable testing as recommended by Patterniha.</td>
+      </tr>
+      <tr>
+        <td><strong>Min Upload Speed</strong></td>
+        <td><code>50 KB/s</code><br>(Range: <code>10–500 KB/s</code>)</td>
+        <td>Minimum sustained upload speed required to mark an SNI as working. SNIs below this threshold are treated as stalled/throttled.</td>
+      </tr>
+      <tr>
+        <td><strong>Max Workers</strong></td>
+        <td><code>3</code><br>(Range: <code>1–10</code>)</td>
+        <td>Maximum concurrent SNI upload tests. Deliberately kept low so simultaneous uploads do not compete for your uplink bandwidth and distort speed measurements.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout</strong></td>
+        <td><code>6 s</code><br>(Range: <code>3–15 s</code>)</td>
+        <td>Per-phase timeout for TCP connect, TLS handshake, trace request, and upload chunk acknowledgments.</td>
+      </tr>
+      <tr>
+        <td><strong>Verify Cloudflare CDN</strong></td>
+        <td><code>On</code></td>
+        <td>When enabled, requires <code>/cdn-cgi/trace</code> to reply with Cloudflare edge markers before counting an SNI as valid.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="h3-h2">H3 &amp; H2 Endpoint Scans <span class="badge legacy">Automated in Aether core</span></h2>
+<p>
+  <strong>H3</strong> probes Cloudflare MASQUE endpoints over QUIC/HTTP-3 (UDP), and <strong>H2</strong> probes over TLS/HTTP-2 (TCP).
+  Both remain available if you want to inspect specific IP/port pairs manually, though <strong>Aether core now discovers these automatically</strong>.
+</p>
+
+<h3>H3 / H2 Scanner Settings</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Multi-Port Scanning</strong></td>
+        <td><code>Off</code></td>
+        <td>When enabled, tests every IP across ports <code>443, 500, 1701, 4500, 4443, 8443, 8095</code> instead of only the default port (<code>443</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Max Workers</strong></td>
+        <td><code>15</code><br>(Range: <code>1–50</code>)</td>
+        <td>Maximum number of endpoints probed concurrently.</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout</strong></td>
+        <td><code>4 s</code><br>(Range: <code>1–15 s</code>)</td>
+        <td>Maximum wait time per endpoint probe.</td>
+      </tr>
+      <tr>
+        <td><strong>SNI / Authority</strong></td>
+        <td><code>cloudflareaccess.com</code></td>
+        <td>The TLS SNI / authority hostname used while probing endpoints.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="edge-vs-cdn.html"><span class="page-nav-label">← Previous</span><span class="page-nav-title">Edge & CDN Scan</span></a><a class="page-nav-link page-nav-next" href="akamai.html"><span class="page-nav-label">Next →</span><span class="page-nav-title">Akamai</span></a></nav>
+        <footer class="doc-footer">
+          <span>Network Checker Documentation — v1.7.4</span>
+          <span><a href="../index.html">Language Select</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub Repository</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیامک و درباره برنامه — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/sms-about.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>ابزارهای Patt</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<a class="nav-link active" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="sms-about.html#sms"><span>SMS (اندروید)</span></a>
+<a class="nav-link" href="sms-about.html#about"><span>About</span></a>
+</div>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">ابزارهای جانبی</span>
+<h1>رمزگذار پیامک و درباره برنامه</h1>
+<p class="lead">ارسال کانفیگ از طریق پیامک در اندروید و اطلاعات نسخه و مخزن پروژه.</p>
+
+<nav class="mini-toc" aria-label="در این صفحه">
+  <div class="mini-toc-title">در این صفحه</div>
+  <ul>
+    <li><a href="#sms">SMS Encoder (فقط اندروید)</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<h2 id="sms">SMS Encoder <span class="badge android">فقط اندروید</span></h2>
+<p>
+  ارسال مستقیم کانفیگ از طریق پیامک معمولاً توسط فیلترهای اپراتور مسدود می‌شود.
+  این ابزار حروف انگلیسی (کوچک و بزرگ)، اعداد (<code>0–9</code>) و کاراکترهای رایج کانفیگ (<code>" : / @ # . &amp; %</code>) را به کاراکترهای فارسی تبدیل می‌کند تا بتوانید پیام را ارسال کنید و در دستگاه مقصد دوباره به حالت اول برگردانید.
+</p>
+<ul>
+  <li><strong>رمزگذاری (Encode):</strong> لینک انگلیسی کانفیگ را وارد کنید و متن فارسی‌شده را برای ارسال پیامکی کپی نمایید.</li>
+  <li><strong>رمزگشایی (Decode):</strong> پیامک دریافت‌شده از طرف مقابل را وارد کنید تا کانفیگ اصلی برگردد.</li>
+</ul>
+<div class="callout info">
+  <div class="callout-title">دسترسی</div>
+  <p>این بخش فقط در نسخه <strong>اندروید</strong> نمایش داده می‌شود و در لینوکس و ویندوز وجود ندارد.</p>
+</div>
+
+<h2 id="about">About (درباره برنامه)</h2>
+<p>
+  نام برنامه، لوگو، نسخه نصب‌شده (<code>1.7.4</code>) و دکمه‌های باز کردن یا کپی لینک مخزن GitHub پروژه را نمایش می‌دهد.
+  برنامه همچنین هنگام اجرا نسخه‌های جدید را در GitHub بررسی می‌کند و در صورت وجود آپدیت اطلاع می‌دهد.
+</p>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="config-tools.html"><span class="page-nav-label">قبلی →</span><span class="page-nav-title">ساخت و ویرایش کانفیگ</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

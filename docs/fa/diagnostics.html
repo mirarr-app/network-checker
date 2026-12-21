@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بخش Diagnostics — مستندات Network Checker</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../en/diagnostics.html" hreflang="en">🌐 English</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">گیت‌هاب</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="جستجو در مستندات..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">شروع کار</div>
+<a class="nav-link" href="index.html"><span>شروع سریع و معرفی</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">عیب‌یابی</div>
+<a class="nav-link active" href="diagnostics.html"><span>بخش Diagnostics</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="diagnostics.html#internet-diagnostics"><span>عیب‌یابی اینترنت</span></a>
+<a class="nav-link" href="diagnostics.html#ip-info"><span>اطلاعات IP</span></a>
+</div>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کشف و اسکن</div>
+<a class="nav-link" href="domains-dns.html"><span>دامنه‌ها، DNS و Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>اسکن Edge و CDN</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>ابزارهای Patt</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">کانفیگ و ابزارها</div>
+<a class="nav-link" href="config-tools.html"><span>ساخت و ویرایش کانفیگ</span></a>
+<a class="nav-link" href="sms-about.html"><span>پیامک و درباره برنامه</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">گروه منو · Diagnostics</span>
+<h1>عیب‌یابی (Diagnostics)</h1>
+<p class="lead">قبل از اینکه سراغ اسکن آی‌پی یا تغییر کانفیگ‌ها بروید، از این بخش وضعیت واقعی اینترنت خودتان را بررسی کنید.</p>
+
+<nav class="mini-toc" aria-label="در این صفحه">
+  <div class="mini-toc-title">در این صفحه</div>
+  <ul>
+    <li><a href="#internet-diagnostics">Internet Diagnostics</a></li>
+    <li><a href="#ip-info">IP info</a></li>
+  </ul>
+</nav>
+
+<h2 id="internet-diagnostics">Internet Diagnostics (عیب‌یابی اینترنت)</h2>
+<p>
+  این بخش مجموعه‌ای خودکار از تست‌های شبکه را اجرا می‌کند و خروجی را هم به‌شکل داشبوردهای خوانا و هم در قالب یک گزارش آماده برای اشتراک‌گذاری یا تحلیل با هوش مصنوعی در اختیار شما می‌گذارد.
+</p>
+<h3>مواردی که بررسی می‌شود</h3>
+<ul>
+  <li><strong>تحلیل DNS:</strong> مقایسه پاسخ DNS سیستم (ISP) با DNSهای معروف (Google <code>8.8.8.8</code>، Cloudflare <code>1.1.1.1</code>، Quad9 <code>9.9.9.9</code> و OpenDNS <code>208.67.222.222</code>) برای تشخیص دستکاری یا hijack شدن DNS.</li>
+  <li><strong>اتصال IPv4 و IPv6:</strong> تست دسترسی مستقیم TCP و رفتار مسیریابی.</li>
+  <li><strong>تحلیل TLS / HTTPS:</strong> بررسی برقراری هندشیک TLS با دامنه‌های معروف و مقایسه با آی‌پی‌های مورد انتظار.</li>
+  <li><strong>دسترسی به وب‌سایت‌ها، CDNها و شبکه‌های اجتماعی:</strong> بررسی اینکه کدام سرویس‌ها مستقیماً در دسترس هستند.</li>
+  <li><strong>دسترسی پروتکل‌ها:</strong> بررسی وضعیت پروتکل‌های رایج شبکه.</li>
+  <li><strong>تحلیل Packet Loss:</strong> اندازه‌گیری درصد افت بسته، بیشترین قطعی متوالی و کمترین/میانگین/بیشترین تأخیر.</li>
+</ul>
+<div class="callout tip">
+  <div class="callout-title">پیشنهاد</div>
+  <p>برای بررسی وضعیت خام اینترنت، این تست را <strong>بدون VPN</strong> اجرا کنید. برای مقایسه می‌توانید یک بار هم <strong>با VPN</strong> اجرا بگیرید. با دکمه Reset در بالای صفحه تست جدید شروع می‌شود.</p>
+</div>
+
+<h2 id="ip-info">IP info (اطلاعات IP)</h2>
+<p>
+  نسخه بومی سایت‌های بررسی IP، امتیاز خلوص و تست نشت است. هم می‌تواند IP عمومی فعلی شما را بررسی کند و هم می‌توانید یک IP دلخواه را در کادر بالا وارد کنید.
+</p>
+<h3>اطلاعات نمایش‌داده‌شده</h3>
+<ul>
+  <li><strong>IP عمومی (IPv4 و IPv6):</strong> بررسی هم‌زمان از چند سرویس رایگان برای تشخیص دقیق IP خروجی.</li>
+  <li><strong>موقعیت جغرافیایی و ASN:</strong> کشور، شهر/منطقه، مالکیت ASN/ISP و پرچم پراکسی.</li>
+  <li><strong>تفکیک انسان/ماشین و امتیاز خلوص IP:</strong> بر پایه بررسی‌های شفاف (لیست خروجی Tor، پرچم پراکسی، ASN و reverse-DNS — بدون استفاده از API پولی).</li>
+  <li><strong>تست Split-Routing:</strong> نمایش IP خروجی که هر وب‌سایت می‌بیند (با استفاده از <code>/cdn-cgi/trace</code> برای دامنه‌های پشت کلودفلر).</li>
+  <li><strong>تأخیر اتصال:</strong> اندازه‌گیری میانه تأخیر تا سرویس‌های معروف.</li>
+  <li><strong>بررسی‌های محیطی:</strong> نشت DNS (مقایسه DNS سیستم با DoH کلودفلر و گوگل)، نشت IP، وضعیت لبه کلودفلر، پینگ جهانی (ICMP با جایگزین HTTPS) و RDAP/WHOIS.</li>
+  <li><strong>کپی گزارش:</strong> پس از اتمام تست، یک خلاصه کامل قابل کپی در اختیار شما قرار می‌دهد.</li>
+</ul>
+
+<div class="callout note">
+  <div class="callout-title">تنظیمات</div>
+  <p>این دو بخش دیالوگ تنظیمات جداگانه ندارند؛ فقط کافی است تست را اجرا کنید (یا در <strong>IP info</strong> آدرس IP مورد نظرتان را وارد کنید).</p>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="index.html"><span class="page-nav-label">قبلی →</span><span class="page-nav-title">شروع سریع و معرفی</span></a><a class="page-nav-link page-nav-next" href="domains-dns.html"><span class="page-nav-label">← بعدی</span><span class="page-nav-title">دامنه‌ها، DNS و Hunter</span></a></nav>
+        <footer class="doc-footer">
+          <span>مستندات Network Checker — نسخه 1.7.4</span>
+          <span><a href="../index.html">انتخاب زبان</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">مخزن گیت‌هاب</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

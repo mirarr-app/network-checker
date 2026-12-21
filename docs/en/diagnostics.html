@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnostics — Network Checker Docs</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../fa/diagnostics.html" hreflang="fa">🌐 فارسی</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="Search docs..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">Overview</div>
+<a class="nav-link" href="index.html"><span>Getting Started</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Diagnostics</div>
+<a class="nav-link active" href="diagnostics.html"><span>Diagnostics</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="diagnostics.html#internet-diagnostics"><span>Internet Diagnostics</span></a>
+<a class="nav-link" href="diagnostics.html#ip-info"><span>IP info</span></a>
+</div>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Discovery & Scanning</div>
+<a class="nav-link" href="domains-dns.html"><span>Domains, DNS & Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>Edge & CDN Scan</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>Patt Tools</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Config & Utilities</div>
+<a class="nav-link" href="config-tools.html"><span>Config Generators</span></a>
+<a class="nav-link" href="sms-about.html"><span>SMS & About</span></a>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">Menu Group · Diagnostics</span>
+<h1>Diagnostics</h1>
+<p class="lead">Start here when you want to understand your current network condition before scanning IPs or tweaking proxy configs.</p>
+
+<nav class="mini-toc" aria-label="On this page">
+  <div class="mini-toc-title">On this page</div>
+  <ul>
+    <li><a href="#internet-diagnostics">Internet Diagnostics</a></li>
+    <li><a href="#ip-info">IP info</a></li>
+  </ul>
+</nav>
+
+<h2 id="internet-diagnostics">Internet Diagnostics</h2>
+<p>
+  <strong>Internet Diagnostics</strong> runs an automated battery of connectivity tests across your connection and organizes the output into dashboards plus a copyable report designed for sharing or analyzing with AI.
+</p>
+<h3>What it tests</h3>
+<ul>
+  <li><strong>DNS Analysis:</strong> Compares resolution across your ISP's system resolver and public resolvers (Google <code>8.8.8.8</code>, Cloudflare <code>1.1.1.1</code>, Quad9 <code>9.9.9.9</code>, OpenDNS <code>208.67.222.222</code>) to spot hijacking or known sinkhole IPs.</li>
+  <li><strong>IPv4 &amp; IPv6 Socket Connectivity:</strong> Verifies direct TCP reachability and routing behavior.</li>
+  <li><strong>TLS / HTTPS Analysis:</strong> Checks TLS handshakes against a list of well-known domains and expected IP ranges.</li>
+  <li><strong>Website, CDN &amp; Social Media Reachability:</strong> Checks which major services and CDNs respond directly from your network.</li>
+  <li><strong>Protocol Accessibility:</strong> Probes common network protocols to see what is open or blocked.</li>
+  <li><strong>Packet Loss Analysis:</strong> Sends repeated probes to measure loss percentage, max consecutive loss, and min/avg/max latency.</li>
+</ul>
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  <p>Run this <strong>without a VPN</strong> when troubleshooting your raw ISP connection, and again <strong>with a VPN</strong> if you want to compare what changed. Use the reset button in the top bar to run a fresh suite.</p>
+</div>
+
+<h2 id="ip-info">IP info</h2>
+<p>
+  <strong>IP info</strong> is a native replacement for IP lookup and IP-purity websites. You can run it automatically on your current public IP, or enter a specific IP address manually in the input box at the top.
+</p>
+<h3>What it shows</h3>
+<ul>
+  <li><strong>Public IP (IPv4 &amp; IPv6):</strong> Races multiple free echo endpoints to detect your visible public IP.</li>
+  <li><strong>Geolocation &amp; ASN:</strong> Country, location, ISP/ASN ownership, and proxy flags.</li>
+  <li><strong>Humans vs. Machines &amp; IP Purity Score:</strong> Transparent heuristic checks using the Tor bulk exit list, proxy flags, ASN ownership, and reverse-DNS patterns (no paid reputation API is used).</li>
+  <li><strong>Split-Routing Test:</strong> Shows the exit IP each tested website sees (using Cloudflare's <code>/cdn-cgi/trace</code> for Cloudflare-fronted domains) so you can verify routing rules.</li>
+  <li><strong>Connectivity Latency:</strong> Measures median latency to popular services.</li>
+  <li><strong>Environment Checks:</strong> DNS leak check (system DNS vs. Cloudflare/Google DoH), IP leak, Cloudflare edge trace, global ping (ICMP with HTTPS fallback), and RDAP/WHOIS lookup.</li>
+  <li><strong>Copy Report:</strong> Generates a full text summary once the suite completes.</li>
+</ul>
+
+<div class="callout note">
+  <div class="callout-title">Settings</div>
+  <p>Neither <strong>Internet Diagnostics</strong> nor <strong>IP info</strong> requires a separate settings dialog—just press Run (or type an IP address in <strong>IP info</strong> to inspect a specific IP).</p>
+</div>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="index.html"><span class="page-nav-label">← Previous</span><span class="page-nav-title">Getting Started</span></a><a class="page-nav-link page-nav-next" href="domains-dns.html"><span class="page-nav-label">Next →</span><span class="page-nav-title">Domains, DNS & Hunter</span></a></nav>
+        <footer class="doc-footer">
+          <span>Network Checker Documentation — v1.7.4</span>
+          <span><a href="../index.html">Language Select</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub Repository</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

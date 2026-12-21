@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS & About — Network Checker Docs</title>
+  <link rel="icon" type="image/png" href="../assets/duckie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/search-index.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img src="../assets/duckie.png" alt="Network Checker logo">
+        <span>Network Checker</span>
+      </a>
+      <span class="version-pill">v1.7.4</span>
+    </div>
+    <div class="topbar-right">
+      <a class="lang-btn" href="../fa/sms-about.html" hreflang="fa">🌐 فارسی</a>
+      <a class="icon-btn" href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="doc-search" type="search" placeholder="Search docs..." autocomplete="off">
+</div>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<div class="nav-group">
+<div class="nav-group-label">Overview</div>
+<a class="nav-link" href="index.html"><span>Getting Started</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Diagnostics</div>
+<a class="nav-link" href="diagnostics.html"><span>Diagnostics</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Discovery & Scanning</div>
+<a class="nav-link" href="domains-dns.html"><span>Domains, DNS & Hunter</span></a>
+<a class="nav-link" href="edge-vs-cdn.html"><span>Edge & CDN Scan</span></a>
+<a class="nav-link" href="masque-scout.html"><span>Masque Scout</span></a>
+<a class="nav-link" href="akamai.html"><span>Akamai</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Patt</div>
+<a class="nav-link" href="patt.html"><span>Patt Tools</span></a>
+</div>
+<div class="nav-group">
+<div class="nav-group-label">Config & Utilities</div>
+<a class="nav-link" href="config-tools.html"><span>Config Generators</span></a>
+<a class="nav-link active" href="sms-about.html"><span>SMS & About</span></a>
+<div class="nav-sub">
+<a class="nav-link" href="sms-about.html#sms"><span>SMS (Android)</span></a>
+<a class="nav-link" href="sms-about.html#about"><span>About</span></a>
+</div>
+</div>
+    </aside>
+
+    <main class="main">
+      <article class="article">
+        
+<span class="eyebrow">Utilities</span>
+<h1>SMS Encoder &amp; About</h1>
+<p class="lead">Sharing configs over SMS on Android, plus version and repository links.</p>
+
+<nav class="mini-toc" aria-label="On this page">
+  <div class="mini-toc-title">On this page</div>
+  <ul>
+    <li><a href="#sms">SMS Encoder (Android only)</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<h2 id="sms">SMS Encoder <span class="badge android">Android only</span></h2>
+<p>
+  Sending proxy configurations directly over SMS is often blocked by carrier filters.
+  <strong>SMS</strong> works around this by mapping English letters (lowercase &amp; uppercase), digits (<code>0–9</code>), and common config symbols (<code>" : / @ # . &amp; %</code>) into Persian characters so you can send the text over SMS and decode it back on the receiving device.
+</p>
+<ul>
+  <li><strong>Encode:</strong> Paste a plain English proxy config link and copy the generated Persian-character text to send via SMS.</li>
+  <li><strong>Decode:</strong> Paste an encoded SMS received from someone else (using this same app) to recover the original English config.</li>
+</ul>
+<div class="callout info">
+  <div class="callout-title">Availability</div>
+  <p>This menu item only appears on <strong>Android</strong> devices—it is hidden on Linux and Windows.</p>
+</div>
+
+<h2 id="about">About</h2>
+<p>
+  <strong>About</strong> displays the app logo, name, current installed version (<code>1.7.4</code>), and buttons to open or copy the project's GitHub repository URL.
+  The app also checks GitHub releases on startup and prompts you if a newer version is available.
+</p>
+
+        <nav class="page-nav" aria-label="Pagination"><a class="page-nav-link" href="config-tools.html"><span class="page-nav-label">← Previous</span><span class="page-nav-title">Config Generators</span></a></nav>
+        <footer class="doc-footer">
+          <span>Network Checker Documentation — v1.7.4</span>
+          <span><a href="../index.html">Language Select</a> · <a href="https://github.com/mirarr-app/network-checker" target="_blank" rel="noopener">GitHub Repository</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
